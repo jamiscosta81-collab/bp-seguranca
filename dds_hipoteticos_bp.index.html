@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#006B2B">
+<title>DDS Hipotéticos — bp bioenergy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#006B2B;--green-mid:#1A8A3A;--green-light:#E8F5EC;
+  --green-dark:#003D18;--green-glow:rgba(0,107,43,.08);
+  --amber:#C47D00;--amber-bg:#FFF8E7;
+  --red:#C0392B;--red-bg:#FDF0EF;
+  --blue:#1D4ED8;--blue-bg:#EFF6FF;
+  --bg:#F4FAF5;--surface:#FFF;--border:#D4EAD8;
+  --text:#0D2B14;--muted:#5A7D62;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;min-height:100vh;padding-bottom:40px;max-width:520px;margin:0 auto}
+
+/* HEADER */
+.hdr{background:var(--green);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.hlogo{font-weight:700;font-size:15px;color:#fff}
+.htag{font-size:9px;color:rgba(255,255,255,.55);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.hbadge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 11px;font-size:10px;color:#fff;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+
+/* HERO */
+.hero{background:var(--green);padding:0 18px 24px}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:2px;line-height:1;color:#fff}
+.hero-title span{color:#7FD69A}
+.hero-desc{font-size:12px;color:rgba(255,255,255,.65);line-height:1.6;margin-top:8px}
+.hero-stats{display:flex;gap:20px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#7FD69A;line-height:1}
+.stat-l{font-size:9px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+/* AVISO HIPOTETICO */
+.aviso-hip{background:#F0F4FF;border-left:4px solid #6366F1;padding:12px 14px;margin:0 18px;border-radius:0 8px 8px 0}
+.avh-t{font-size:10px;color:#3730A3;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.avh-txt{font-size:11px;color:#4338CA;line-height:1.5}
+
+/* ALTURA AVISO */
+.altura-aviso{background:var(--amber-bg);border:1.5px solid #E8C060;border-radius:10px;padding:12px 14px;margin:12px 18px 0}
+.av-t{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:4px}
+.av-txt{font-size:11px;color:#7A5000;line-height:1.5}
+.av-txt strong{color:var(--amber)}
+
+/* NAV REGRAS */
+.rnav{background:var(--surface);border-bottom:2px solid var(--border);padding:12px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;position:sticky;top:53px;z-index:40}
+.rnav::-webkit-scrollbar{display:none}
+.rchip{flex-shrink:0;background:var(--bg);border:1.5px solid var(--border);border-radius:40px;padding:5px 12px;font-size:10px;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;font-weight:600}
+.rchip:hover,.rchip.ativo{background:var(--green);border-color:var(--green);color:#fff}
+
+/* SORTEIO BTN */
+.sorteia-wrap{padding:14px 18px 0}
+.btn-sorteia{width:100%;background:var(--green);color:#fff;border:none;border-radius:12px;padding:15px;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.btn-sorteia:active{transform:scale(.98)}
+
+/* CONTADOR */
+.contador{text-align:center;font-size:11px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* CONTENT */
+.content{padding:14px 18px 0}
+.section-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* DDS CARD */
+.dds{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden;cursor:pointer;transition:all .2s;display:none}
+.dds.visivel{display:block}
+.dds:hover{border-color:var(--green-mid);box-shadow:0 2px 10px var(--green-glow)}
+.dds.aberto{border-color:var(--green)}
+
+.dds-hdr{padding:14px;display:flex;gap:11px;align-items:flex-start}
+.dds-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+
+/* cores por regra */
+.r1-ico{background:#FEF3C7}
+.r2-ico{background:#F0FDF4}
+.r3-ico{background:#FFF7ED}
+.r4-ico{background:#FEF2F2}
+.r5-ico{background:#F0F9FF}
+.r6-ico{background:#FDF4FF}
+.r7-ico{background:#FFF1F2}
+.r8-ico{background:#ECFDF5}
+
+.dds-meta{flex:1;min-width:0}
+.dds-regra{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--green-mid);font-weight:700;margin-bottom:3px}
+.dds-titulo{font-size:13px;font-weight:700;color:var(--text);line-height:1.3}
+.dds-contexto-preview{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dds-chips{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.chip{font-size:9px;padding:2px 7px;border-radius:4px;font-weight:700;letter-spacing:.5px}
+.chip.perigo{background:var(--red-bg);color:var(--red)}
+.chip.alerta{background:var(--amber-bg);color:var(--amber)}
+.chip.boapratica{background:var(--green-light);color:var(--green)}
+.chip.nr{background:#EFF6FF;color:var(--blue);border:1px solid #BFDBFE}
+.chip.setor{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+
+.dds-toggle{font-size:15px;color:var(--muted);flex-shrink:0;margin-top:2px;transition:transform .3s}
+.dds.aberto .dds-toggle{transform:rotate(180deg);color:var(--green)}
+
+/* BODY */
+.dds-body{display:none;padding:0 14px 14px;border-top:1px solid var(--border);animation:fd .2s ease}
+.dds.aberto .dds-body{display:block}
+@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* SEÇÕES DO DDS */
+.db-secao{margin-top:13px}
+.db-t{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.db-t::after{content:'';flex:1;height:1px;background:var(--border)}
+.db-txt{font-size:12px;line-height:1.7;color:#2D4A34}
+.db-txt strong{color:var(--green);font-weight:600}
+.db-txt em{color:var(--amber);font-style:normal;font-weight:600}
+
+/* CENARIO */
+.cenario-box{background:var(--blue-bg);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:11px 13px;font-size:12px;color:#1E3A8A;line-height:1.7}
+.cenario-box strong{color:var(--blue)}
+
+/* RISCOS */
+.riscos{display:flex;flex-direction:column;gap:6px}
+.risco-item{display:flex;gap:8px;align-items:flex-start}
+.risco-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.risco-dot.alto{background:var(--red)}
+.risco-dot.medio{background:var(--amber)}
+.risco-txt{font-size:12px;color:#2D4A34;line-height:1.5}
+.risco-txt strong{color:var(--green)}
+
+/* CONTROLES */
+.controles{display:flex;flex-direction:column;gap:7px}
+.ctrl{display:flex;gap:9px;align-items:flex-start}
+.ctrl-n{width:22px;height:22px;border-radius:6px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px}
+.ctrl-txt{font-size:12px;color:#2D4A34;line-height:1.6}
+.ctrl-txt strong{color:var(--green)}
+
+/* NORMAS */
+.norma-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.nbadge{background:#EFF6FF;color:var(--blue);border:1px solid #BFDBFE;border-radius:5px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:.5px}
+
+/* REFLEXAO */
+.reflexao{background:linear-gradient(135deg,var(--green-light),#F0FAF3);border:1.5px solid var(--green-mid);border-radius:10px;padding:13px;margin-top:12px}
+.ref-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:6px}
+.ref-txt{font-size:12px;color:var(--green);line-height:1.7;font-weight:500;font-style:italic}
+
+/* ALERTA FINAL */
+.alerta-final{background:var(--red-bg);border:1.5px solid #F5C6C2;border-radius:10px;padding:12px 13px;margin-top:12px;display:flex;gap:9px;align-items:flex-start}
+.af-ico{font-size:18px;flex-shrink:0}
+.af-txt{font-size:12px;color:#7A2020;line-height:1.6}
+.af-txt strong{color:var(--red);font-weight:700}
+
+/* OPEN TALK */
+.open-talk{background:var(--green-dark);border-radius:14px;padding:16px 18px;margin-top:20px;display:flex;gap:12px;align-items:center}
+.ot-num{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#7FD69A;letter-spacing:1px;margin-top:4px}
+.ot-t{font-size:14px;font-weight:700;color:#fff}
+.ot-s{font-size:11px;color:rgba(255,255,255,.6);line-height:1.5;margin-top:3px}
+
+.empty{display:none;text-align:center;padding:40px 20px;color:var(--muted);font-size:13px}
+.empty.visivel{display:block}
+.empty-ico{font-size:36px;margin-bottom:10px}
+
+/* DESTAQUE DDS DO DIA */
+.dds-destaque{border:2.5px solid var(--green)!important;box-shadow:0 0 0 3px rgba(0,107,43,.12)!important}
+.dds-destaque .dds-hdr::before{content:'🎯 DDS DO DIA';font-size:9px;font-weight:700;color:var(--green);letter-spacing:2px;text-transform:uppercase;position:absolute;top:-1px;right:12px;background:var(--green-light);padding:2px 8px;border-radius:0 0 6px 6px}
+.dds-destaque .dds-hdr{position:relative}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div><div class="hlogo">bp bioenergy</div><div class="htag">DDS Hipotéticos · 40 Cenários</div></div>
+  <div class="hbadge">8 Regras</div>
+</div>
+
+<div class="hero">
+  <div style="padding-top:18px">
+    <div class="hero-title">DDS<br><span>HIPOTÉTICOS</span></div>
+    <div class="hero-desc">40 cenários fictícios baseados nas 8 Regras de Ouro. Contexto de usina sucroenergética, manutenção mecânica e trabalhos com eletricidade. Use no DDS diário da sua equipe.</div>
+    <div class="hero-stats">
+      <div><div class="stat-n">40</div><div class="stat-l">Cenários</div></div>
+      <div><div class="stat-n">8</div><div class="stat-l">Regras</div></div>
+      <div><div class="stat-n">5</div><div class="stat-l">Por regra</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="aviso-hip" style="margin-top:0;border-radius:0 0 8px 8px">
+  <div class="avh-t">🔵 Cenários hipotéticos</div>
+  <div class="avh-txt">Todos os cenários são <strong>fictícios e ilustrativos</strong>, baseados em situações típicas de usinas sucroenergéticas. Foram elaborados com embasamento nas NRs vigentes e nas Regras de Ouro da bp bioenergy.</div>
+</div>
+
+<div class="altura-aviso">
+  <div class="av-t">📏 bp bioenergy — Limite de altura</div>
+  <div class="av-txt">Na bp bioenergy, proteção contra quedas é obrigatória a partir de <strong>1,5m</strong> — mais restritivo que o mínimo legal da NR-35 (2,0m). Sempre aplique o critério mais restritivo.</div>
+</div>
+
+<!-- SORTEIO -->
+<div class="sorteia-wrap">
+  <button class="btn-sorteia" onclick="sortearDDS()">🎲 Sortear DDS do Dia</button>
+  <div class="contador" id="contador">40 cenários disponíveis</div>
+</div>
+
+<!-- NAV -->
+<div class="rnav" id="rnav">
+  <div class="rchip ativo" onclick="filtrar('todos',this)">🔘 Todos</div>
+  <div class="rchip" onclick="filtrar('r1',this)">1·Altura</div>
+  <div class="rchip" onclick="filtrar('r2',this)">2·Esp.Confinado</div>
+  <div class="rchip" onclick="filtrar('r3',this)">3·Içamento</div>
+  <div class="rchip" onclick="filtrar('r4',this)">4·Bloqueio</div>
+  <div class="rchip" onclick="filtrar('r5',this)">5·Equip.Móveis</div>
+  <div class="rchip" onclick="filtrar('r6',this)">6·Linha de Tiro</div>
+  <div class="rchip" onclick="filtrar('r7',this)">7·Trab.a Quente</div>
+  <div class="rchip" onclick="filtrar('r8',this)">8·Direção</div>
+</div>
+
+<div class="content">
+  <div class="section-lbl" id="sectionLbl">Todos os cenários</div>
+  <div id="lista"></div>
+  <div class="empty" id="empty"><div class="empty-ico">🔍</div>Nenhum cenário encontrado.</div>
+  <div class="open-talk">
+    <div style="font-size:28px;flex-shrink:0">📞</div>
+    <div><div class="ot-t">Canal Open Talk</div><div class="ot-s">Reporte situações de risco com total confidencialidade. 24h, 7 dias por semana.</div><div class="ot-num">0800 000 0521</div></div>
+  </div>
+</div>
+
+<script>
+const DDS = [
+
+// ═══════════════════════════════════════════════
+// REGRA 1 — TRABALHO EM ALTURA (5 cenários)
+// ═══════════════════════════════════════════════
+{id:'r1a',filtro:'r1',regra:'Regra 1 · Trabalho em Altura',icone:'🧗',icoClass:'r1-ico',
+tipo:'perigo',titulo:'Troca de rolamento em transportador de bagaço a 2,5m',
+preview:'Mecânico sobe sem verificar o cinto e ancora no corrimão da escada fixo à estrutura.',
+chips:[{c:'perigo',t:'⚠️ Risco Alto'},{c:'nr',t:'NR-35'},{c:'setor',t:'Usina / Moagem'}],
+cenario:'Carlos, mecânico de manutenção, recebe ordem de serviço para trocar o rolamento de um transportador de bagaço suspenso a 2,5 metros do piso. A tarefa não estava na rotina do dia. Ele pega o cinto de segurança disponível no almoxarifado, mas <strong>não verifica a data do CA, o estado do absorvedor de energia nem as costuras</strong>. Sobe e ancora o talabarte no corrimão metálico da escada de acesso — o único ponto que encontrou rapidamente. A PT não foi emitida.',
+riscos:[
+  {g:'alto',t:'Cinto sem verificação prévia — CA possivelmente vencido, absorvedor sem inspeção visual.'},
+  {g:'alto',t:'Ponto de ancoragem não aprovado — corrimão não é ponto homologado para absorver impacto de queda.'},
+  {g:'alto',t:'Ausência de PT para trabalho em altura — risco não gerenciado formalmente.'},
+  {g:'medio',t:'Tarefa não planejada — análise de risco não realizada antes do início.'},
+],
+controles:[
+  {t:'Antes de qualquer trabalho acima de <strong>1,5m na bp bioenergy</strong>, emita a PT e realize a Análise de Risco (AR).'},
+  {t:'Inspecione o cinto: verifique CA, costuras, fivelas, absorvedor e talabarte antes de vestir.'},
+  {t:'Use <strong>somente pontos de ancoragem aprovados e identificados</strong> no plano de trabalho em altura.'},
+  {t:'Se não houver ponto homologado, instale linha de vida certificada antes de subir.'},
+],
+normas:['NR-35 item 35.3.1','NR-1 (PGR)','bp Regra de Ouro 1'],
+reflexao:'"Um ponto de ancoragem não homologado dá falsa segurança. É pior do que não usar — porque você acha que está protegido."',
+alerta:'Na bp bioenergy, qualquer trabalho acima de 1,5m sem PT válida é uma violação direta da Regra de Ouro 1. Pare, emita a PT, inspecione o EPI e identifique o ponto de ancoragem aprovado.'},
+
+{id:'r1b',filtro:'r1',regra:'Regra 1 · Trabalho em Altura',icone:'🪜',icoClass:'r1-ico',
+tipo:'perigo',titulo:'Inspeção no topo da caldeira: acesso improvisado com escada de madeira',
+preview:'Operador usa escada de madeira deteriorada para subir à caldeira sem PT e sem sistema de ancoragem.',
+chips:[{c:'perigo',t:'⚠️ Risco Alto'},{c:'nr',t:'NR-35'},{c:'setor',t:'Usina / Caldeiraria'}],
+cenario:'João, operador de caldeira, precisa verificar manualmente o nível de um indicador no topo da caldeira, a cerca de 4 metros de altura. A escada fixa de acesso está interditada para manutenção. Sem informar o supervisor, ele improvisa usando uma <strong>escada de madeira dobrável de uso doméstico</strong>, apoiada sobre superfície úmida. Não usa cinto, não emite PT e não informa ninguém que está subindo.',
+riscos:[
+  {g:'alto',t:'Escada de madeira sem certificação para uso industrial, posicionada em superfície úmida e irregular.'},
+  {g:'alto',t:'Sem cinto de segurança, sem ancoragem — queda livre em caso de escorregamento.'},
+  {g:'alto',t:'Trabalho solitário em altura: ninguém sabe que o trabalhador está no alto.'},
+  {g:'medio',t:'Acesso improvisado sem análise de risco e sem PT.'},
+],
+controles:[
+  {t:'<strong>Nunca improvise o acesso em altura</strong> — se o acesso normal está interditado, o trabalho deve aguardar liberação ou solução aprovada.'},
+  {t:'Escadas de uso doméstico são <strong>proibidas em ambientes industriais</strong> — use somente escadas certificadas para uso profissional.'},
+  {t:'Jamais trabalhe em altura sozinho sem vigia designado — <strong>sempre informe alguém sobre a atividade</strong>.'},
+  {t:'Toda mudança no método de acesso planejado exige nova AR e aprovação do supervisor.'},
+],
+normas:['NR-35 item 35.4','NR-18 item 18.15','bp Regra de Ouro 1'],
+reflexao:'"A pressa de 5 minutos pode custar anos de recuperação — ou a vida. Nenhuma leitura de instrumento vale uma queda."',
+alerta:'Acesso improvisado em altura é uma das principais causas de acidentes fatais na indústria. Qualquer improviso deve ser recusado e comunicado ao supervisor imediatamente.'},
+
+{id:'r1c',filtro:'r1',regra:'Regra 1 · Trabalho em Altura',icone:'🔧',icoClass:'r1-ico',
+tipo:'alerta',titulo:'Ferramenta cai de 5 metros e atinge trabalhador no piso',
+preview:'Chave inglesa esquecida sobre a grade da passarela cai durante vibração da usina e atinge trabalhador abaixo.',
+chips:[{c:'alerta',t:'🟡 Objeto Caído'},{c:'nr',t:'NR-35'},{c:'setor',t:'Usina / Passarela'}],
+cenario:'Durante manutenção em passarela a 5 metros de altura, o técnico Antonio deixa temporariamente uma chave inglesa de 1kg sobre a grade metálica enquanto ajusta um parafuso. A vibração normal da operação da usina desloca a ferramenta, que cai entre as grades e <strong>atinge um operador que passava abaixo</strong>, causando trauma craniano.',
+riscos:[
+  {g:'alto',t:'Ferramenta não presa — risco de objeto caído sobre pessoas no piso inferior.'},
+  {g:'alto',t:'Circulação de pessoal na área abaixo sem sinalização ou isolamento.'},
+  {g:'medio',t:'Nenhuma bandeja de retenção instalada sob a passarela de trabalho.'},
+],
+controles:[
+  {t:'<strong>Todas as ferramentas em altura devem estar presas</strong> por cordas de retenção ao cinto ou à estrutura.'},
+  {t:'A área abaixo do trabalho em altura deve ser <strong>isolada e sinalizada</strong> antes do início da atividade.'},
+  {t:'Use bolsas portaferramenta presas ao corpo — nunca apoie ferramentas sobre grades ou bordas.'},
+  {t:'Instale tela ou bandeja de retenção quando o isolamento da área abaixo não for possível.'},
+],
+normas:['NR-35 item 35.6.2','NR-18 item 18.14','bp Regra de Ouro 1'],
+reflexao:'"1kg caindo de 5 metros tem a força de impacto equivalente a um golpe de marreta. A física não perdoa descuido."',
+alerta:'Objetos caídos de altura são responsáveis por aproximadamente 15% dos acidentes graves em usinas. Prenda cada ferramenta antes de subir — sem exceção.'},
+
+{id:'r1d',filtro:'r1',regra:'Regra 1 · Trabalho em Altura',icone:'🏗️',icoClass:'r1-ico',
+tipo:'boapratica',titulo:'Troca de telha com linha de vida horizontal e inspeção cruzada de EPIs',
+preview:'Equipe de 3 técnicos aplica todas as exigências da Regra 1 na troca de telhas a 6m — zero incidentes.',
+chips:[{c:'boapratica',t:'✅ Boa Prática'},{c:'nr',t:'NR-35'},{c:'setor',t:'Usina / Cobertura'}],
+cenario:'A equipe de manutenção civil recebe ordem para trocar telhas de amianto por telhas metálicas na cobertura de um galpão de bagaço, a 6 metros de altura. Antes de iniciar: <strong>PT emitida, AR realizada com identificação de pontos de ancoragem aprovados, linha de vida horizontal certificada instalada, e cada trabalhador verifica o EPI do colega ao lado</strong> (inspeção cruzada). A área abaixo fica isolada com fita zebrada e cones durante todo o trabalho.',
+riscos:[
+  {g:'medio',t:'Telhas instáveis e superfície escorregadia em caso de chuva — risco controlado por parada imediata se chover.'},
+  {g:'medio',t:'Ferramentas e material de telha podem cair sobre o piso isolado abaixo.'},
+],
+controles:[
+  {t:'<strong>PT emitida e fixada no local de trabalho</strong> com todos os controles documentados.'},
+  {t:'Linha de vida horizontal certificada instalada antes da subida — ancoragem 100% garantida.'},
+  {t:'<strong>Inspeção cruzada de EPIs</strong>: cada trabalhador verifica o cinto e talabarte do colega.'},
+  {t:'Área abaixo isolada com fita e cones — nenhum acesso de pessoas não envolvidas.'},
+],
+normas:['NR-35 item 35.6','NR-18','bp Regra de Ouro 1'],
+reflexao:'"A inspeção cruzada leva 2 minutos e pode identificar o defeito que o próprio colega não viu. É a cultura de cuidado em ação."',
+alerta:null},
+
+{id:'r1e',filtro:'r1',regra:'Regra 1 · Trabalho em Altura',icone:'⚡',icoClass:'r1-ico',
+tipo:'perigo',titulo:'Eletricista em altura próximo à rede de média tensão sem distância de segurança',
+preview:'Eletricista realiza manutenção em estrutura metálica a 3m de altura a menos de 1m de cabos de média tensão.',
+chips:[{c:'perigo',t:'⚠️ Duplo Risco'},{c:'nr',t:'NR-35 + NR-10'},{c:'setor',t:'Usina / Área Elétrica'}],
+cenario:'Renato, eletricista autorizado NR-10, sobe em uma estrutura metálica para inspecionar um painel de distribuição a 3 metros de altura. Durante o trabalho, percebe que está posicionado a menos de <strong>1 metro de um cabo de média tensão (13,8 kV) não isolado</strong> que passa pela área. A PT foi emitida para o trabalho em altura, mas <strong>o risco elétrico da rede de média tensão não foi avaliado</strong>.',
+riscos:[
+  {g:'alto',t:'Distância inferior à mínima para média tensão (1,5m segundo NR-10 SEP) — risco de arco elétrico.'},
+  {g:'alto',t:'Estrutura metálica conduz eletricidade — toque acidental no cabo pode ser fatal.'},
+  {g:'alto',t:'Duplo risco: queda + eletrocussão — avaliação de risco incompleta.'},
+  {g:'medio',t:'Em caso de choque, a queda de 3m agrava os ferimentos.'},
+],
+controles:[
+  {t:'Antes de trabalho em altura próximo a redes elétricas, <strong>avalie a distância para cada tensão</strong>: BT &lt;1kV = 50cm; MT = 1,5m; AT = variável.'},
+  {t:'Se a distância mínima não for garantida, <strong>solicite o desligamento e aterramento da rede</strong> antes de subir.'},
+  {t:'PT de trabalho em altura deve incluir <strong>análise de riscos elétricos da área</strong> — não é só risco de queda.'},
+  {t:'Nunca presuma que um cabo está desligado — confirme com instrumento de medição.'},
+],
+normas:['NR-35 item 35.3','NR-10 item 10.6','bp Regra 1 + Regra 4'],
+reflexao:'"Dois riscos juntos não se somam — se multiplicam. Altura + eletricidade é uma das combinações mais letais na indústria."',
+alerta:'Média tensão (acima de 1kV) pode causar arco elétrico a distâncias superiores a 1 metro. A corrente invisível é tão perigosa quanto o contato direto.'},
+
+// ═══════════════════════════════════════════════
+// REGRA 2 — ESPAÇO CONFINADO (5 cenários)
+// ═══════════════════════════════════════════════
+{id:'r2a',filtro:'r2',regra:'Regra 2 · Espaço Confinado',icone:'🕳️',icoClass:'r2-ico',
+tipo:'perigo',titulo:'Limpeza de silo de bagaço sem teste de atmosfera',
+preview:'Dois trabalhadores entram no silo de bagaço fermentado sem detector de gás. CO e CO₂ presentes.',
+chips:[{c:'perigo',t:'⚠️ Risco Fatal'},{c:'nr',t:'NR-33'},{c:'setor',t:'Usina / Bagaçaria'}],
+cenario:'A equipe de turno recebe instrução do supervisor para limpar o interior de um silo de bagaço que está com acúmulo de material. O vigia tem o detector de gás, mas o equipamento <strong>não está calibrado há 6 meses</strong> e a bateria está fraca. O supervisor, sob pressão para retomar a operação, autoriza a entrada dizendo "já entramos aqui outras vezes sem problema". <strong>Os dois trabalhadores entram sem confirmação de atmosfera segura.</strong>',
+riscos:[
+  {g:'alto',t:'Bagaço fermentado produz CO₂ e CO que deslocam O₂ — atmosfera pode ser imediatamente perigosa à vida (IPVS).'},
+  {g:'alto',t:'Detector de gás sem calibração válida não fornece leitura confiável.'},
+  {g:'alto',t:'Autorização verbal sem confirmação instrumental — gestão de risco negligenciada.'},
+  {g:'medio',t:'Pressão de produção leva supervisor a ignorar controles críticos de segurança.'},
+],
+controles:[
+  {t:'<strong>Jamais entre em espaço confinado sem teste de atmosfera com detector calibrado e funcional</strong>.'},
+  {t:'Detector de gás deve ter calibração em dia — verifique data antes de cada uso.'},
+  {t:'Pressão de produção <strong>não anula o direito e obrigação</strong> de recusar entrada insegura.'},
+  {t:'Vigia deve permanecer externo durante toda a entrada — em contato visual ou por rádio com quem está dentro.'},
+],
+normas:['NR-33 item 33.3','ABNT NBR 16577','bp Regra de Ouro 2'],
+reflexao:'"\'Já entramos aqui outras vezes\' é a frase mais perigosa do ambiente industrial. O perigo invisível não avisa quando chega."',
+alerta:'CO₂ e CO são inodoros e incolores. Bagaço em decomposição produz atmosferas letais em horas. O "estava bom na última vez" não tem validade para a próxima.'},
+
+{id:'r2b',filtro:'r2',regra:'Regra 2 · Espaço Confinado',icone:'🛢️',icoClass:'r2-ico',
+tipo:'perigo',titulo:'Inspeção interna em tanque de vinhoto sem isolamento de energia',
+preview:'Técnico entra no tanque de vinhoto sem confirmar que agitadores e bombas estão isolados pelo LOTO.',
+chips:[{c:'perigo',t:'⚠️ Risco Fatal'},{c:'nr',t:'NR-33 + NR-10'},{c:'setor',t:'Usina / Fermentação'}],
+cenario:'Márcio, técnico de processos, recebe ordem para inspecionar o interior de um tanque de vinhoto de 30.000 litros. A PT de espaço confinado é emitida, o teste de atmosfera indica leitura aceitável e ele entra com o equipamento de proteção respiratória. Porém, <strong>o agitador interno do tanque e a bomba de recirculação não foram bloqueados pelo sistema LOTO</strong>. Um operador no painel, sem saber da inspeção, aciona a bomba remotamente.',
+riscos:[
+  {g:'alto',t:'Agitador ou bomba acionados com trabalhador dentro — risco de trituração e afogamento.'},
+  {g:'alto',t:'Espaço confinado com fonte de energia não isolada — violação dupla (NR-33 + NR-10).'},
+  {g:'medio',t:'Comunicação entre turno e manutenção falhou — operador desconhecia a inspeção.'},
+],
+controles:[
+  {t:'<strong>Todo equipamento com movimentação interna deve ter LOTO aplicado</strong> antes de qualquer entrada no espaço confinado.'},
+  {t:'A PT de espaço confinado deve incluir explicitamente a lista de <strong>todas as energias isoladas e testadas</strong>.'},
+  {t:'O vigia deve controlar o acesso ao painel de controle enquanto alguém está dentro — <strong>bloqueio físico é insubstituível</strong>.'},
+  {t:'Informe toda a planta sobre a entrada em espaço confinado — não apenas a equipe direta.'},
+],
+normas:['NR-33 item 33.2.3','NR-10 item 10.8','bp Regra 2 + Regra 4'],
+reflexao:'"LOTO não é burocracia — é o que garante que o equipamento que você está dentro não vai ligar enquanto você está lá."',
+alerta:'Espaço confinado com energia não isolada é uma das combinações mais letais em usinas. A PT de espaço confinado deve sempre incluir o LOTO como etapa obrigatória.'},
+
+{id:'r2c',filtro:'r2',regra:'Regra 2 · Espaço Confinado',icone:'💧',icoClass:'r2-ico',
+tipo:'perigo',titulo:'Soldagem externa em tanque com resíduo de etanol — vapores confinados',
+preview:'Solda na parte externa do tanque gera calor que vaporiza resíduo interno de etanol, criando atmosfera explosiva.',
+chips:[{c:'perigo',t:'⚠️ Explosivo'},{c:'nr',t:'NR-33 + NR-20'},{c:'setor',t:'Usina / Destilaria'}],
+cenario:'A equipe de caldeiraria foi acionada para soldar uma pequena rachadura na parede externa de um tanque de etanol. O tanque foi esvaziado e lavado — ou assim foi informado. <strong>Não foi realizado teste de atmosfera interna</strong> antes da soldagem na parede. O calor da solda aquece a parede metálica, volatiliza o resíduo de etanol que não foi eliminado completamente e os vapores se acumulam internamente. A faísca penetra por uma imperfeição e a <strong>explosão destrói a parede do tanque</strong>.',
+riscos:[
+  {g:'alto',t:'Residual de etanol em tanque "limpo" pode manter concentração explosiva por horas após a limpeza.'},
+  {g:'alto',t:'Calor externo da solda pode volatilizar o resíduo interno invisível.'},
+  {g:'alto',t:'Sem teste de atmosfera interna antes de qualquer trabalho a quente próximo ao tanque.'},
+],
+controles:[
+  {t:'<strong>Tanques de etanol exigem teste de gás interno mesmo quando estão "vazios"</strong> — resíduos persistem.'},
+  {t:'Para soldagem externa em tanques de processo, <strong>ventile forçadamente o interior</strong> e confirme atmosfera segura antes de iniciar.'},
+  {t:'A PT de trabalho a quente deve considerar o interior do equipamento, mesmo quando o trabalho é externo.'},
+  {t:'Distância mínima de <strong>11 metros entre qualquer ignição e materiais inflamáveis</strong> deve ser garantida.'},
+],
+normas:['NR-20 item 20.14','NR-33 item 33.2','NR-10 item 10.6','bp Regra 7'],
+reflexao:'"Tanque vazio de etanol é uma expressão enganosa. O perigo mora nos vapores invisíveis que nenhum olho humano detecta."',
+alerta:'Explosões em tanques "limpos" de etanol são bem documentadas na indústria. Nunca realize trabalho a quente próximo a tanques de etanol sem teste de gás interno verificado.'},
+
+{id:'r2d',filtro:'r2',regra:'Regra 2 · Espaço Confinado',icone:'🚿',icoClass:'r2-ico',
+tipo:'perigo',titulo:'Dois trabalhadores entram para resgatar colega inconsciente no poço de bomba',
+preview:'Tentativa de resgate sem EPI causa duas vítimas adicionais em poço com atmosfera deficiente de O₂.',
+chips:[{c:'perigo',t:'⚠️ Risco Fatal'},{c:'nr',t:'NR-33'},{c:'setor',t:'Usina / Infraestrutura'}],
+cenario:'Um eletricista entra em um poço subterrâneo de bomba de vinhoto para verificar um sensor. Minutos depois, o vigia percebe que o trabalhador parou de responder ao rádio. <strong>Dois colegas próximos, sem EPI de resgate e sem treinamento específico, descem pelo acesso para socorrê-lo</strong>. Os três ficam inconscientes por deficiência de oxigênio. O poço tinha vazamento de CO₂ de uma tubulação rompida. O resgate real levou 40 minutos para chegar.',
+riscos:[
+  {g:'alto',t:'Resgate não treinado agrava o acidente — rescatadores se tornam vítimas adicionais.'},
+  {g:'alto',t:'Deficiência de O₂ age em segundos — sem SCBA, qualquer pessoa que entrar cai também.'},
+  {g:'alto',t:'Vigia sem protocolo de emergência estabelecido previamente.'},
+  {g:'medio',t:'Ausência de equipamento de resgate no local do trabalho (tripé, corda, SCBA de emergência).'},
+],
+controles:[
+  {t:'<strong>NUNCA entre em espaço confinado para resgatar sem SCBA e sem equipe de resgate treinada</strong>.'},
+  {t:'O vigia deve: acionar alarme, chamar equipe de resgate treinada, <strong>não entrar</strong> — mesmo que o colega peça socorro.'},
+  {t:'Antes da entrada, defina e documente o <strong>plano de resgate</strong> — quem aciona, quem resgata, onde está o equipamento.'},
+  {t:'Equipamento de resgate (tripé, corda, SCBA) deve estar no local antes de qualquer entrada autorizada.'},
+],
+normas:['NR-33 item 33.3.5','bp Regra de Ouro 2','ABNT NBR 16577:2017'],
+reflexao:'"O instinto de salvar um colega é nobre. Mas entrar sem equipamento adequado é transformar uma vítima em três. Chame a equipe de resgate — isso é o que salva vidas."',
+alerta:'Rescatadores não treinados são responsáveis por mais de 60% das mortes adicionais em acidentes em espaços confinados. O protocolo correto não é omissão — é a única forma eficaz de resgatar.'},
+
+{id:'r2e',filtro:'r2',regra:'Regra 2 · Espaço Confinado',icone:'✅',icoClass:'r2-ico',
+tipo:'boapratica',titulo:'Equipe cancela entrada após detecção de H₂S em tanque de vinhoto',
+preview:'Teste de gás detecta H₂S acima do limite. Equipe cancela a entrada, ventila e investiga a origem.',
+chips:[{c:'boapratica',t:'✅ Boa Prática'},{c:'nr',t:'NR-33'},{c:'setor',t:'Usina / Tratamento'}],
+cenario:'A equipe de manutenção planeja entrar em um tanque de vinhoto para manutenção da tubulação interna. O vigia realiza o teste de atmosfera com detector multigas calibrado. A leitura indica <strong>H₂S (sulfeto de hidrogênio) acima de 10 ppm</strong> — limite imediatamente perigoso é 50 ppm, mas o limite de ação da empresa é 10 ppm. O supervisor de manutenção <strong>cancela imediatamente a entrada</strong>, instala ventilação forçada por 2 horas, confirma a origem (reação química do vinhoto) e realiza novo teste antes de autorizar qualquer entrada com SCBA.',
+riscos:[
+  {g:'medio',t:'H₂S detectado acima do limite de ação — risco real de intoxicação se a entrada tivesse prosseguido.'},
+],
+controles:[
+  {t:'<strong>Teste de gás antes da entrada</strong> — procedimento seguido corretamente pela equipe.'},
+  {t:'Cancelamento imediato ao detectar leitura acima do limite — <strong>decisão correta sem hesitação</strong>.'},
+  {t:'Ventilação forçada + novo teste + uso de SCBA — sequência correta para retomada segura.'},
+  {t:'Investigação da origem do H₂S — aprendizado para prevenção de futuras exposições.'},
+],
+normas:['NR-33 item 33.3.3','ACGIH TLV H₂S = 1 ppm TWA','bp Regra de Ouro 2'],
+reflexao:'"Um resultado positivo no detector não é um atraso — é uma vitória. Você encontrou o perigo antes que ele encontrasse você."',
+alerta:null},
+
+// ═══════════════════════════════════════════════
+// REGRA 3 — IÇAMENTO SEGURO (5 cenários)
+// ═══════════════════════════════════════════════
+{id:'r3a',filtro:'r3',regra:'Regra 3 · Içamento Seguro',icone:'🏗️',icoClass:'r3-ico',
+tipo:'perigo',titulo:'Içamento de motor sem plano — operador qualificado ausente',
+preview:'Motor de 600kg é içado por operador não habilitado de talha elétrica sem inspeção dos cabos.',
+chips:[{c:'perigo',t:'⚠️ Risco Alto'},{c:'nr',t:'NR-11'},{c:'setor',t:'Usina / Manutenção'}],
+cenario:'O motorista de motor do moinho precisa ser trocado com urgência para não parar a produção. O operador habilitado da talha elétrica está em outra frente. O encarregado decide <strong>autorizar outro trabalhador sem habilitação específica</strong> a operar a talha. O cabo de içamento está com 3 pernas visualmente desgastadas mas nenhuma foi descartada. O içamento começa com dois mecânicos posicionados ao lado do motor suspenso.',
+riscos:[
+  {g:'alto',t:'Operador sem habilitação para equipamento de içamento — risco de erro operacional.'},
+  {g:'alto',t:'Cabo com desgaste não descartado — risco de ruptura sob carga.'},
+  {g:'alto',t:'Mecânicos posicionados ao lado da carga suspensa — na zona de risco em caso de queda.'},
+  {g:'medio',t:'Içamento não planejado sob pressão de produção — análise de risco suprimida.'},
+],
+controles:[
+  {t:'<strong>Somente operador habilitado</strong> pode operar equipamentos de içamento — não há exceção por urgência.'},
+  {t:'Inspecione o cabo antes de cada içamento: se houver <strong>3 ou mais pernas partidas por passo</strong>, descarte imediatamente.'},
+  {t:'<strong>Nenhum trabalhador dentro da zona de exclusão</strong> durante o içamento — use cordas de guia para posicionamento.'},
+  {t:'Pressão de produção não autoriza pular etapas de segurança em operações de içamento.'},
+],
+normas:['NR-11 item 11.2','NR-12','bp Regra de Ouro 3'],
+reflexao:'"Içamento sem planejamento é uma combinação de improvisos esperando para falhar. O tempo "economizado" nunca vale o risco assumido."',
+alerta:'Rupturas de cabo durante içamento são quase sempre precedidas por desgaste visível ignorado. Inspecione cada cabo antes de cada operação — sem exceção.'},
+
+{id:'r3b',filtro:'r3',regra:'Regra 3 · Içamento Seguro',icone:'⚠️',icoClass:'r3-ico',
+tipo:'perigo',titulo:'Corrente de içamento usada além da capacidade — sobrecarga de 40%',
+preview:'Equipe usa corrente de 2 toneladas para içar componente de 2,8 toneladas estimadas visualmente.',
+chips:[{c:'perigo',t:'⚠️ Sobrecarga'},{c:'nr',t:'NR-11'},{c:'setor',t:'Usina / Caldeiraria'}],
+cenario:'A equipe precisa içar um trocador de calor para manutenção. O engenheiro responsável não está presente e a massa do equipamento não foi verificada na documentação técnica. O encarregado <strong>estima visualmente que o trocador pesa cerca de 1,5 tonelada</strong> e autoriza uso da corrente de 2 toneladas disponível. O trocador pesava na verdade 2,8 toneladas — sobrecarga de 40% na corrente. Durante o içamento, a corrente deforma visivelmente e a operação é paralisada por um mecânico que percebeu a deformação.',
+riscos:[
+  {g:'alto',t:'Corrente operada além da capacidade nominal — risco de ruptura catastrófica.'},
+  {g:'alto',t:'Massa do equipamento não verificada na documentação antes do içamento.'},
+  {g:'medio',t:'Estimativa visual de massa é imprecisa e inadequada para operações de içamento.'},
+],
+controles:[
+  {t:'<strong>A massa da carga deve ser verificada na documentação técnica</strong> antes de qualquer içamento — nunca estime visualmente.'},
+  {t:'O SWL (Safe Working Load) do equipamento deve ser <strong>superior à massa total da carga mais acessórios</strong>.'},
+  {t:'Se a documentação de massa não estiver disponível, suspenda o içamento até obter o dado correto.'},
+  {t:'O mecânico que parou a operação ao ver a deformação agiu corretamente — <strong>qualquer trabalhador pode e deve parar uma operação insegura</strong>.'},
+],
+normas:['NR-11 item 11.2.2','ABNT NBR 13541','bp Regra de Ouro 3'],
+reflexao:'"Corrente deformada durante içamento é o último aviso antes da ruptura. Quando você ver isso, pare imediatamente — não tente terminar o movimento."',
+alerta:'Sobrecarga de 40% pode levar uma corrente à ruptura repentina sem aviso adicional. A deformação visível indica que a falha iminente já começou.'},
+
+{id:'r3c',filtro:'r3',regra:'Regra 3 · Içamento Seguro',icone:'🔗',icoClass:'r3-ico',
+tipo:'perigo',titulo:'Trabalhador passa sob carga suspensa para buscar ferramenta',
+preview:'Mecânico atravessa rapidamente a zona de exclusão sob o motor suspenso para pegar uma chave no piso.',
+chips:[{c:'perigo',t:'⚠️ Zona Proibida'},{c:'nr',t:'NR-11'},{c:'setor',t:'Usina / Sala de Máquinas'}],
+cenario:'Durante o içamento de um motor de 800kg na sala de máquinas, a zona de exclusão foi demarcada com fita vermelha. Pedro, mecânico experiente, percebe que esqueceu uma chave inglesa no lado de dentro da fita. O içamento está pausado temporariamente. Achando seguro porque "o motor está parado no ar", <strong>Pedro atravessa a fita e passa sob o motor para pegar a chave</strong>. Neste exato momento, o talabarte trava e o operador testa o movimento da talha, causando uma oscilação da carga.',
+riscos:[
+  {g:'alto',t:'Carga suspensa pode cair ou oscilar a qualquer momento — mesmo quando "pausada".'},
+  {g:'alto',t:'Zona de exclusão violada — a fita não é obstáculo físico, é sinalização que deve ser respeitada.'},
+  {g:'medio',t:'Experiência gera falsa sensação de controle — o mecânico experiente subestimou o risco.'},
+],
+controles:[
+  {t:'<strong>Nunca entre na zona de exclusão enquanto houver carga suspensa</strong> — mesmo "pausada".'},
+  {t:'Antes de qualquer entrada na zona, a carga deve estar <strong>completamente descarregada no solo</strong>.'},
+  {t:'Ferramentas e objetos devem ser organizados fora da zona de exclusão antes do início do içamento.'},
+  {t:'"Carga pausada no ar" não existe — a carga está sob tensão e pode cair por falha mecânica a qualquer instante.'},
+],
+normas:['NR-11 item 11.4','bp Regra de Ouro 3','IOGP Life-Saving Rule — Safe Mechanical Lifting'],
+reflexao:'"Carga suspensa não descansa. A qualquer momento uma falha mecânica pode liberar toda a energia acumulada. A zona de exclusão existe por isso."',
+alerta:'A maioria das fatalidades em içamento ocorre quando trabalhadores entram na zona de exclusão durante pausas da operação. Nunca há momento seguro sob uma carga suspensa.'},
+
+{id:'r3d',filtro:'r3',regra:'Regra 3 · Içamento Seguro',icone:'✅',icoClass:'r3-ico',
+tipo:'boapratica',titulo:'Içamento de turbina com plano escrito, sinalizador único e elevação de teste',
+preview:'Içamento de 3,5 ton executado com plano formal, zona de exclusão ativa e comunicação por rádio. Zero incidentes.',
+chips:[{c:'boapratica',t:'✅ Boa Prática'},{c:'nr',t:'NR-11'},{c:'setor',t:'Usina / Geração'}],
+cenario:'A equipe precisava içar a turbina de vapor para manutenção anual. O engenheiro responsável elaborou um <strong>plano de içamento com cálculo de cargas, confirmação do SWL de todos os acessórios, identificação do ponto de ancoragem e sequência de operação</strong>. Foi designado um único sinalizador com comunicação por rádio com o operador do guindaste. A zona de exclusão foi delimitada com barreiras físicas — não apenas fita. O içamento foi iniciado com <strong>elevação de teste a 30cm para verificar equilíbrio</strong>, antes do içamento total.',
+riscos:[
+  {g:'medio',t:'Peso de 3,5 ton exige rigor nos cálculos — controlado pelo plano aprovado.'},
+],
+controles:[
+  {t:'<strong>Plano de içamento escrito e aprovado</strong> antes da operação — inclui cálculo de cargas e SWL de cada acessório.'},
+  {t:'Sinalizador único designado — elimina confusão de comandos entre operador e equipe.'},
+  {t:'<strong>Elevação de teste a 30cm</strong> confirma equilíbrio e integridade antes do içamento final.'},
+  {t:'Barreiras físicas na zona de exclusão — mais eficazes que fita simples.'},
+],
+normas:['NR-11 item 11.2','bp Regra de Ouro 3'],
+reflexao:'"5 minutos de planejamento evitam 5 anos de processo judicial. Um içamento bem planejado é a diferença entre rotina e tragédia."',
+alerta:null},
+
+{id:'r3e',filtro:'r3',regra:'Regra 3 · Içamento Seguro',icone:'📋',icoClass:'r3-ico',
+tipo:'alerta',titulo:'Grilhão de içamento sem pino de travamento — quase acidente',
+preview:'Técnico identifica grilhão sem pino travado durante inspeção pré-içamento. Operação suspensa a tempo.',
+chips:[{c:'alerta',t:'🟡 Quase Acidente'},{c:'nr',t:'NR-11'},{c:'setor',t:'Usina / Manutenção'}],
+cenario:'Antes de iniciar o içamento de um conjunto de rolamentos (280kg), o técnico de segurança realiza a inspeção pré-operacional dos acessórios. Ele identifica que um dos dois <strong>grilhões de içamento está com o pino de travamento ausente</strong>. O parafuso que trava o pino contra rotação havia sido perdido em uma operação anterior e não foi reposto. Se o içamento tivesse iniciado, a vibração da operação poderia ter girado o pino e liberado a carga.',
+riscos:[
+  {g:'alto',t:'Grilhão sem pino de travamento pode abrir sob vibração — carga pode ser liberada durante o içamento.'},
+  {g:'medio',t:'Acessório não inspecionado antes do içamento — falha de processo quase gerou acidente.'},
+],
+controles:[
+  {t:'<strong>Inspecione 100% dos acessórios de içamento antes de cada operação</strong>: grilhões, manilhas, cabos, cintas.'},
+  {t:'Grilhão sem pino de travamento deve ser <strong>imediatamente retirado de uso e descartado</strong> — não repare, substitua.'},
+  {t:'Acessórios danificados ou com peças faltando devem ser <strong>marcados fisicamente e segregados</strong> para descarte.'},
+  {t:'O quase acidente deve ser <strong>notificado e investigado</strong> — é uma oportunidade de aprendizado gratuita.'},
+],
+normas:['NR-11 item 11.2.3','ABNT NBR 13543','bp Regra de Ouro 3'],
+reflexao:'"Um quase acidente é um acidente que deu sorte. Investigue cada um com a mesma seriedade que investigaria uma fatalidade."',
+alerta:'Grilhões e manilhas sem pinos de travamento são responsáveis por vários içamentos acidentais na indústria. Inspecione cada acessório — mesmo os que "parecem bons".'},
+
+// ═══════════════════════════════════════════════
+// REGRA 4 — BLOQUEIO DE ENERGIA (5 cenários)
+// ═══════════════════════════════════════════════
+{id:'r4a',filtro:'r4',regra:'Regra 4 · Bloqueio de Energia',icone:'⚡',icoClass:'r4-ico',
+tipo:'perigo',titulo:'Motor de moenda energizado durante limpeza interna — LOTO não aplicado',
+preview:'Operador de limpeza entra na moenda com motor desligado verbalmente, sem bloqueio físico e cadeado.',
+chips:[{c:'perigo',t:'⚠️ Risco Fatal'},{c:'nr',t:'NR-10'},{c:'setor',t:'Usina / Moagem'}],
+cenario:'A equipe de limpeza recebe ordem para limpar o interior da moenda durante uma parada programada. O supervisor comunica verbalmente que "o motor está desligado". <strong>Nenhum cadeado LOTO foi aplicado no disjuntor do motor</strong> e nenhuma etiqueta de bloqueio foi fixada. Um dos operadores de limpeza entra no interior da moenda. Neste momento, o supervisor elétrico do turno seguinte, sem saber da limpeza em andamento, <strong>energiza o painel para teste de partida</strong>.',
+riscos:[
+  {g:'alto',t:'Energização acidental com trabalhador dentro da moenda — risco de esmagamento fatal.'},
+  {g:'alto',t:'Desligamento verbal não é bloqueio — qualquer pessoa pode ligar o equipamento.'},
+  {g:'alto',t:'Passagem de turno sem comunicação de atividades em andamento.'},
+  {g:'medio',t:'Ausência de coordenação entre equipe de limpeza e equipe elétrica.'},
+],
+controles:[
+  {t:'<strong>Nenhuma entrada em equipamento sem LOTO físico aplicado</strong> — cadeado no disjuntor é obrigatório.'},
+  {t:'Cada trabalhador que entra deve aplicar seu <strong>próprio cadeado pessoal</strong> — além do cadeado do responsável.'},
+  {t:'Passagem de turno deve incluir <strong>lista de todos os equipamentos com LOTO ativo</strong>.'},
+  {t:'Teste de zero energia antes da entrada — acione o botão de partida para confirmar que o motor não responde.'},
+],
+normas:['NR-10 item 10.8','NBR 5410','bp Regra de Ouro 4'],
+reflexao:'"\'O motor está desligado\' são as palavras que antecedem muitas fatalidades. Cadeado não é desconfiança — é o único controle confiável."',
+alerta:'Energização acidental durante manutenção é uma das principais causas de morte na indústria sucroalcooleira. O LOTO físico não é opcional — é a barreira que salva vidas.'},
+
+{id:'r4b',filtro:'r4',regra:'Regra 4 · Bloqueio de Energia',icone:'🔌',icoClass:'r4-ico',
+tipo:'perigo',titulo:'Cadeado LOTO removido por encarregado de produção — trabalhador ainda no equipamento',
+preview:'Encarregado remove cadeado de bloqueio de terceiro para retomar produção enquanto eletricista ainda trabalha no motor.',
+chips:[{c:'perigo',t:'⚠️ Violação Crítica'},{c:'nr',t:'NR-10'},{c:'setor',t:'Usina / Elétrica'}],
+cenario:'Paulo, eletricista, aplicou seu cadeado no disjuntor para trocar o motor de uma bomba. O serviço leva 3 horas. Após 2 horas, o encarregado de produção fica impaciente com a parada e <strong>remove o cadeado de Paulo com uma chave reserva do almoxarifado</strong>, dizendo "vou ligar só por um segundo pra ver se está funcionando". Paulo estava dentro do painel elétrico ajustando a fiação naquele momento.',
+riscos:[
+  {g:'alto',t:'Remoção do cadeado de terceiro é violação crítica da Regra de Ouro — risco de eletrocussão imediata.'},
+  {g:'alto',t:'Chave reserva de cadeados LOTO no almoxarifado é uma falha sistêmica grave de segurança.'},
+  {g:'alto',t:'Pressão de produção levou encarregado a tomar decisão que poderia ter matado o eletricista.'},
+],
+controles:[
+  {t:'<strong>NUNCA remova o cadeado de outro trabalhador</strong> — apenas o próprio dono pode remover o seu cadeado.'},
+  {t:'Chaves reservas de cadeados LOTO devem <strong>existir apenas para emergências</strong> com protocolo formal de uso (autorização da gerência + equipe de segurança).'},
+  {t:'Produção parada por manutenção segura não é emergência — <strong>é parte do planejamento</strong>.'},
+  {t:'Use o Canal Open Talk para reportar pressões que levem a violações de Regras de Ouro.'},
+],
+normas:['NR-10 item 10.8.3','bp Regra de Ouro 4','IOGP Energy Isolation LSR'],
+reflexao:'"Remover o cadeado de alguém é assinar uma sentença de morte sem saber se a pessoa ainda está viva do outro lado do equipamento."',
+alerta:'A remoção do cadeado de terceiro é motivo de afastamento imediato na bp bioenergy. Esta regra não tem exceção — nem para encarregados, gerentes ou diretores.'},
+
+{id:'r4c',filtro:'r4',regra:'Regra 4 · Bloqueio de Energia',icone:'💧',icoClass:'r4-ico',
+tipo:'perigo',titulo:'Energia residual em capacitor de banco de correção — choque após desligamento',
+preview:'Eletricista recebe choque ao tocar painel de capacitores considerado "sem energia" após desligamento do disjuntor.',
+chips:[{c:'perigo',t:'⚠️ Energia Residual'},{c:'nr',t:'NR-10'},{c:'setor',t:'Usina / Elétrica'}],
+cenario:'Roberto, eletricista habilitado, desliga o disjuntor do banco de capacitores de correção de fator de potência para manutenção. Aplica cadeado e etiqueta. <strong>Não aguarda o tempo de descarga dos capacitores (mínimo 5 minutos) e não verifica com voltímetro a tensão residual</strong>. Ao tocar o barramento, recebe choque de 440V da energia armazenada nos capacitores que ainda não descarregaram.',
+riscos:[
+  {g:'alto',t:'Capacitores armazenam energia elétrica mesmo após o desligamento — podem manter tensão por minutos.'},
+  {g:'alto',t:'Teste de zero energia não realizado antes do toque no barramento.'},
+  {g:'medio',t:'Trabalhador habilitado subestimou o risco de energia residual por excesso de confiança.'},
+],
+controles:[
+  {t:'Após desligar e bloquear, <strong>aguarde o tempo de descarga do capacitor</strong> indicado na documentação do equipamento.'},
+  {t:'<strong>Meça a tensão com voltímetro calibrado</strong> antes de tocar qualquer barramento — confirme zero volts.'},
+  {t:'O conhecimento técnico não substitui o procedimento — <strong>habilitação NR-10 não elimina o risco de energia residual</strong>.'},
+  {t:'Inclua na PT o item "verificação de energia residual em capacitores" para painéis com banco de capacitores.'},
+],
+normas:['NR-10 item 10.8.4','bp Regra de Ouro 4'],
+reflexao:'"Equipamento bloqueado não é equipamento sem energia. Zero energia significa tensão medida = zero. Não é suposição — é confirmação."',
+alerta:'Capacitores podem manter tensão letal por vários minutos após o desligamento. Em bancos de correção de FP de usinas, a descarga pode levar até 15 minutos.'},
+
+{id:'r4d',filtro:'r4',regra:'Regra 4 · Bloqueio de Energia',icone:'🔒',icoClass:'r4-ico',
+tipo:'boapratica',titulo:'Troca de motor com LOTO multiciclo — 4 trabalhadores, 4 cadeados',
+preview:'Equipe de 4 técnicos aplica LOTO individual com cadeados pessoais. Cada um remove apenas o próprio cadeado ao final.',
+chips:[{c:'boapratica',t:'✅ LOTO Correto'},{c:'nr',t:'NR-10'},{c:'setor',t:'Usina / Manutenção'}],
+cenario:'A troca do motor do picador de cana envolve 4 técnicos: 1 eletricista, 1 mecânico de montagem, 1 instrumentista e 1 ajudante. Antes do início, <strong>cada trabalhador aplica seu próprio cadeado pessoal nos pontos de bloqueio</strong> — disjuntor principal, chave seccionadora e painel de controle. O eletricista também aplica aterramento de proteção. Cada um testa o zero energia no seu ponto de atuação. Ao final do trabalho, <strong>cada trabalhador remove exclusivamente o seu próprio cadeado</strong>, após confirmar que está fora da zona de perigo.',
+riscos:[
+  {g:'medio',t:'Trabalho em equipe exige coordenação — controlado pelo LOTO multiciclo.'},
+],
+controles:[
+  {t:'<strong>LOTO multiciclo</strong>: cada trabalhador tem seu cadeado — ninguém pode iniciar sem bloquear, ninguém pode energizar enquanto houver cadeado.'},
+  {t:'Aterramento de proteção — segunda barreira contra energização acidental.'},
+  {t:'Remoção individual ao final — cada um confirma que está fora da zona antes de remover o seu.'},
+  {t:'Modelo que deve ser <strong>replicado em todas as manutenções com equipe múltipla</strong>.'},
+],
+normas:['NR-10 item 10.8','bp Regra de Ouro 4'],
+reflexao:'"Cada cadeado na prancheta é a assinatura de um trabalhador dizendo: eu estou aqui. Só eu sai. Só eu posso remover."',
+alerta:null},
+
+{id:'r4e',filtro:'r4',regra:'Regra 4 · Bloqueio de Energia',icone:'🌀',icoClass:'r4-ico',
+tipo:'perigo',titulo:'Manutenção em bomba hidráulica sem despressurizar o sistema',
+preview:'Mecânico retira parafuso de flange de bomba hidráulica sem liberar a pressão do acumulador hidráulico.',
+chips:[{c:'perigo',t:'⚠️ Pressão Residual'},{c:'nr',t:'NR-10 + NR-12'},{c:'setor',t:'Usina / Hidráulica'}],
+cenario:'A bomba hidráulica do sistema de acionamento da extratora apresenta vazamento. Fábio, mecânico, desliga a bomba elétrica e aplica o cadeado LOTO. Considera que o sistema está sem energia. <strong>Não verifica se o acumulador hidráulico foi despressurizado</strong>. Ao soltar o primeiro parafuso da flange, o óleo do acumulador (pressão residual de 180 bar) é liberado em jato de alta pressão, causando injeção de óleo no antebraço de Fábio — lesão grave que pode exigir amputação.',
+riscos:[
+  {g:'alto',t:'Acumulador hidráulico mantém pressão de 180 bar mesmo com bomba desligada — energia residual crítica.'},
+  {g:'alto',t:'Jato de óleo a alta pressão causa injeção hídrica — lesão interna grave, pode causar amputação.'},
+  {g:'alto',t:'Bloqueio elétrico realizado, mas bloqueio hidráulico ignorado — LOTO incompleto.'},
+],
+controles:[
+  {t:'O LOTO deve abranger <strong>todas as fontes de energia</strong>: elétrica, hidráulica, pneumática, mecânica e química.'},
+  {t:'Para sistemas hidráulicos, <strong>despressurize o acumulador abrindo válvula de alívio</strong> antes de qualquer intervenção.'},
+  {t:'Confirme pressão zero no manômetro do sistema antes de abrir qualquer flange ou conexão.'},
+  {t:'Jato de óleo a alta pressão não parece grave externamente, mas a injeção subcutânea é emergência cirúrgica imediata.'},
+],
+normas:['NR-10 item 10.8.2','NR-12 item 12.84','bp Regra de Ouro 4'],
+reflexao:'"Bloqueio elétrico sem bloqueio hidráulico é metade de um trabalho seguro. A pressão residual não sabe que você desligou a bomba."',
+alerta:'Injeção de óleo hidráulico é uma emergência médica grave mesmo quando o furo na pele parece pequeno. Procure atendimento cirúrgico imediato — não espere sintomas.'},
+
+// ═══════════════════════════════════════════════
+// REGRA 5 — EQUIPAMENTOS MÓVEIS (5 cenários)
+// ═══════════════════════════════════════════════
+{id:'r5a',filtro:'r5',regra:'Regra 5 · Equipamentos Móveis',icone:'🚜',icoClass:'r5-ico',
+tipo:'perigo',titulo:'Colhedora em operação noturna sem sistema de câmera traseira funcional',
+preview:'Câmera de ré da colhedora está com lente coberta de lama. Operador não verifica no pré-operacional e atropela trabalhador.',
+chips:[{c:'perigo',t:'⚠️ Risco Alto'},{c:'nr',t:'NR-31'},{c:'setor',t:'Operações de Campo'}],
+cenario:'Gilberto opera a colhedora durante a safra noturna. A inspeção pré-operacional é feita às pressas — o supervisor pressiona pela meta de toneladas. A câmera de ré da colhedora está com a lente completamente coberta de lama desde o turno anterior, mas <strong>a inspeção não inclui a verificação funcional da câmera</strong>. Durante uma manobra de ré em área de curva, Gilberto não tem visibilidade traseira e <strong>atropela um trabalhador de apoio</strong> que estava posicionado atrás da máquina.',
+riscos:[
+  {g:'alto',t:'Câmera de ré inoperante — visibilidade traseira nula em manobras de ré.'},
+  {g:'alto',t:'Inspeção pré-operacional superficial por pressão de meta.'},
+  {g:'alto',t:'Trabalhador de apoio no ângulo morto traseiro sem sistema de comunicação com o operador.'},
+  {g:'medio',t:'Operação noturna amplifica os riscos de visibilidade reduzida.'},
+],
+controles:[
+  {t:'<strong>Inspeção pré-operacional deve incluir teste funcional</strong> da câmera de ré, do alarme sonoro e dos espelhos.'},
+  {t:'Colhedora com câmera inoperante não deve operar — <strong>item crítico de segurança bloqueante</strong>.'},
+  {t:'Trabalhadores de apoio devem estar <strong>visíveis ao operador ou em comunicação por rádio</strong> — nunca em ângulo morto.'},
+  {t:'Pressão por meta de produção não justifica omissão na inspeção pré-operacional.'},
+],
+normas:['NR-31 item 31.14','bp Regra de Ouro 5'],
+reflexao:'"Inspeção pré-operacional não é burocracia — é a única chance de encontrar o defeito antes que o defeito encontre alguém."',
+alerta:'Equipamentos agrícolas causam mais acidentes fatais por atropelamento em operação noturna. A câmera de ré é equipamento de segurança crítico — não é opcional.'},
+
+{id:'r5b',filtro:'r5',regra:'Regra 5 · Equipamentos Móveis',icone:'🏭',icoClass:'r5-ico',
+tipo:'perigo',titulo:'Empilhadeira em corredor de armazém sem demarcação — colisão com pedestre',
+preview:'Pedestre entra em corredor de operação de empilhadeira sem visibilidade do equipamento em curva cega.',
+chips:[{c:'perigo',t:'⚠️ Risco Alto'},{c:'nr',t:'NR-11'},{c:'setor',t:'Usina / Armazém'}],
+cenario:'O armazém de açúcar opera com empilhadeiras em corredores de 4 metros de largura. Não há demarcação no piso separando a área de pedestres da rota das empilhadeiras. Espelhos convexos não foram instalados nas curvas cegas. Fernanda, auxiliar administrativa, entra no armazém para entregar documentos. Em uma curva cega, <strong>ela e a empilhadeira se encontram a menos de 1 metro de distância</strong>. O operador consegue frear, mas Fernanda cai por susto, sofrendo torção no tornozelo.',
+riscos:[
+  {g:'alto',t:'Ausência de demarcação física separando pedestres e equipamentos móveis.'},
+  {g:'alto',t:'Curvas cegas sem espelhos convexos ou outros sistemas de alerta visual.'},
+  {g:'medio',t:'Acesso de pedestres ao armazém sem controle — qualquer pessoa entra sem restrição.'},
+],
+controles:[
+  {t:'<strong>Demarque fisicamente as rotas de pedestres e equipamentos</strong> com pintura no piso e barreiras físicas nos cruzamentos.'},
+  {t:'Instale espelhos convexos ou sistemas de câmera em todas as curvas cegas e cruzamentos.'},
+  {t:'Controle o acesso de pedestres ao armazém — <strong>ninguém entra sem EPI e sem identificação da rota segura</strong>.'},
+  {t:'Velocidade máxima de empilhadeiras em ambientes fechados: 5 km/h em retas, 3 km/h em curvas.'},
+],
+normas:['NR-11 item 11.3','NR-12','bp Regra de Ouro 5'],
+reflexao:'"Pedestres e máquinas no mesmo espaço sem separação são uma colisão que só espera o momento certo. A demarcação é a barreira que atrasa esse momento."',
+alerta:'A maioria dos atropelamentos por empilhadeira ocorre em curvas cegas e em pontos de cruzamento de rotas. Instale espelhos convexos em todos os cruzamentos — é solução simples e eficaz.'},
+
+{id:'r5c',filtro:'r5',regra:'Regra 5 · Equipamentos Móveis',icone:'🚛',icoClass:'r5-ico',
+tipo:'perigo',titulo:'Caminhão de cana com freios desgastados — inspeção pré-operacional ignorada',
+preview:'Motorista pressiona para sair antes da manutenção do freio por pressão de horário. Acidente em descida da usina.',
+chips:[{c:'perigo',t:'⚠️ Falha Mecânica'},{c:'nr',t:'NR-11'},{c:'setor',t:'Usina / Transporte'}],
+cenario:'Luciano, motorista de caminhão bitrem de cana, nota durante a inspeção pré-operacional que o freio de serviço do terceiro eixo está com acionamento reduzido — pedal com curso excessivo. Comunica ao encarregado, que responde: <strong>"pega a viagem de hoje que amanhã a gente conserta"</strong>. Luciano, pressionado, parte com o caminhão carregado. Na rampa de saída da usina com 11% de inclinação e carga de 40 toneladas, o sistema de freio insuficiente não consegue controlar a velocidade.',
+riscos:[
+  {g:'alto',t:'Freio com defeito identificado na inspeção — veículo não deveria ter partido.'},
+  {g:'alto',t:'Encarregado priorizou operação sobre segurança — cultura de tolerância ao risco.'},
+  {g:'alto',t:'Combinação de carga total + rampa acentuada amplia exponencialmente o risco de perda de controle.'},
+],
+controles:[
+  {t:'<strong>Qualquer defeito crítico identificado na inspeção suspende a operação</strong> até a correção — sem exceção.'},
+  {t:'Motorista tem o <strong>direito e dever de recusar a viagem</strong> com defeito de segurança — isso não é desobediência.'},
+  {t:'Encarregados que pressionam motoristas a operar com defeitos devem ser reportados ao Canal Open Talk.'},
+  {t:'Plano de manutenção preventiva de freios de frotas pesadas deve ter periodicidade definida e cumprida.'},
+],
+normas:['NR-11 item 11.3.3','CTB art.229','bp Regra de Ouro 5 + Regra 8'],
+reflexao:'"A viagem que você faz com freio ruim pode ser a última que você faz. Nenhum prazo de entrega vale esse risco."',
+alerta:'Falha de freios em caminhões bitrem carregados em rampas é catastrófica. O motorista que recusar a viagem com defeito identificado está agindo corretamente — documente e reporte.'},
+
+{id:'r5d',filtro:'r5',regra:'Regra 5 · Equipamentos Móveis',icone:'🌾',icoClass:'r5-ico',
+tipo:'alerta',titulo:'Trator com cinto inoperante — operador identificado e afastado até manutenção',
+preview:'Supervisor identifica trator com cinto travado durante ronda. Para operação e registra o desvio conforme procedimento.',
+chips:[{c:'alerta',t:'🟡 Desvio Corrigido'},{c:'nr',t:'NR-31'},{c:'setor',t:'Usina / Campo'}],
+cenario:'Durante ronda de campo, a supervisora Beatriz identifica que o cinto de segurança de um trator de preparo de solo está <strong>com o retrator travado e não retrai</strong>. O operador está utilizando o trator sem o cinto, pois "não está funcionando". Beatriz <strong>para imediatamente a operação</strong>, remove o trator de serviço, emite ordem de serviço de manutenção urgente com etiqueta de "equipamento fora de uso" e <strong>documenta o desvio no sistema</strong>. O operador recebe orientação individual sobre a obrigatoriedade do cinto.',
+riscos:[
+  {g:'medio',t:'Cinto inoperante — proteção contra capotamento ausente.'},
+  {g:'medio',t:'Operador adaptou comportamento ao defeito ("como não funciona, não uso") em vez de reportar.'},
+],
+controles:[
+  {t:'Supervisão ativa identificou e corrigiu o desvio — <strong>papel fundamental da liderança em segurança</strong>.'},
+  {t:'Equipamento com item de segurança defeituoso deve ser <strong>retirado de operação e sinalizado</strong>.'},
+  {t:'<strong>Defeito de equipamento deve ser reportado imediatamente</strong> — operador que adapta ao defeito cria risco.'},
+  {t:'Registro do desvio no sistema cria rastreabilidade e aprendizado para a frota.'},
+],
+normas:['NR-31 item 31.14.11','bp Regra de Ouro 5'],
+reflexao:'"Supervisão ativa não é fiscalização punitiva — é cuidado ativo com quem trabalha para você."',
+alerta:null},
+
+{id:'r5e',filtro:'r5',regra:'Regra 5 · Equipamentos Móveis',icone:'🔧',icoClass:'r5-ico',
+tipo:'perigo',titulo:'Manutenção sob pá carregadeira levantada sem calço de segurança',
+preview:'Mecânico trabalha sob a caçamba levantada da pá carregadeira sustentada apenas pelo sistema hidráulico.',
+chips:[{c:'perigo',t:'⚠️ Risco Letal'},{c:'nr',t:'NR-12'},{c:'setor',t:'Usina / Pátio'}],
+cenario:'Anderson, mecânico, precisa verificar um cilindro hidráulico sob a caçamba da pá carregadeira levantada. Levanta a caçamba com o equipamento, desliga o motor e <strong>trabalha sob a caçamba sustentada apenas pela pressão hidráulica</strong>, sem calço ou suporte mecânico de segurança instalado. O sistema hidráulico tem uma microfratura no vedante que provoca queda lenta de pressão. Após 20 minutos de trabalho, a caçamba começa a descer lentamente.',
+riscos:[
+  {g:'alto',t:'Sistema hidráulico pode perder pressão lentamente — caçamba desce sobre o trabalhador.'},
+  {g:'alto',t:'Ausência de calço ou suporte mecânico — sem proteção física contra queda da caçamba.'},
+  {g:'alto',t:'Motor desligado não garante pressão hidráulica mantida — pressão decresce com o tempo.'},
+],
+controles:[
+  {t:'<strong>Nunca trabalhe sob qualquer carga sustentada apenas por sistema hidráulico</strong> — o óleo pode vazar.'},
+  {t:'Instale <strong>calços de segurança certificados</strong> ou suporte mecânico antes de qualquer trabalho sob caçambas, lâminas ou braços hidráulicos.'},
+  {t:'O calço deve ser dimensionado para suportar o peso total da estrutura com margem de segurança.'},
+  {t:'Verifique na documentação do fabricante quais são os pontos de apoio corretos para manutenção.'},
+],
+normas:['NR-12 item 12.84','NR-11','bp Regra de Ouro 5'],
+reflexao:'"Hidráulico sustenta quando funciona. Calço mecânico sustenta sempre. Nunca confie sua vida a um sistema que pode falhar."',
+alerta:'Quedas de caçambas e estruturas hidráulicas durante manutenção causam fatalidades anualmente na agroindústria. O calço mecânico é obrigatório — não negocie isso.'},
+
+// ═══════════════════════════════════════════════
+// REGRA 6 — LINHA DE TIRO (5 cenários)
+// ═══════════════════════════════════════════════
+{id:'r6a',filtro:'r6',regra:'Regra 6 · Linha de Tiro',icone:'💥',icoClass:'r6-ico',
+tipo:'perigo',titulo:'Abertura de linha de vapor sem posicionamento lateral — jato atinge técnico',
+preview:'Técnico abre válvula de vapor de frente para a direção do fluxo. Vapor sob pressão residual é projetado sobre ele.',
+chips:[{c:'perigo',t:'⚠️ Queimadura Grave'},{c:'nr',t:'NR-13'},{c:'setor',t:'Usina / Caldeiraria'}],
+cenario:'Durante manutenção programada, Tiago, técnico de caldeiraria, vai abrir uma válvula de dreno de vapor em uma linha de 8 bar para eliminar o condensado. O processo correto é abrir parcialmente, aguardar o escape de vapor e condensado e só então abrir completamente. <strong>Tiago posiciona-se diretamente à frente da saída da válvula</strong>, não lateralmente. Ao abrir, o condensado acumulado é projetado em jato de alta temperatura diretamente sobre seu rosto e pescoço.',
+riscos:[
+  {g:'alto',t:'Posicionamento frontal na saída da válvula — linha direta de tiro do jato de vapor e condensado.'},
+  {g:'alto',t:'Condensado a alta temperatura projetado com força — queimadura de 2° e 3° grau.'},
+  {g:'medio',t:'Procedimento de abertura parcial conhecida mas não seguido.'},
+],
+controles:[
+  {t:'<strong>Ao abrir válvulas de vapor ou fluidos sob pressão, posicione-se sempre lateralmente</strong> à direção do fluxo.'},
+  {t:'Use protetor facial e luvas resistentes ao calor ao manipular qualquer válvula de sistema de vapor.'},
+  {t:'Abra <strong>parcialmente e aguarde</strong> a estabilização do fluxo antes de abrir completamente.'},
+  {t:'Identifique a direção do fluxo antes de abrir — o condensado é projetado na direção da saída.'},
+],
+normas:['NR-13 item 13.3','bp Regra de Ouro 6'],
+reflexao:'"Saiba de onde o fluido vai sair antes de abrir qualquer válvula. A pergunta \'para onde isso vai? \' pode ser a mais importante da sua jornada."',
+alerta:'Vapor e condensado sob pressão causam queimaduras graves em frações de segundo. O posicionamento lateral correto elimina o risco de ser atingido — sempre.'},
+
+{id:'r6b',filtro:'r6',regra:'Regra 6 · Linha de Tiro',icone:'🔩',icoClass:'r6-ico',
+tipo:'perigo',titulo:'Esmerilhamento em estrutura próxima a tanque de óleo lubrificante',
+preview:'Faísca do esmeril ignicia névoa de óleo em tanque próximo. Incêndio de pequeno porte.',
+chips:[{c:'perigo',t:'⚠️ Incêndio'},{c:'nr',t:'NR-20'},{c:'setor',t:'Usina / Lubrificação'}],
+cenario:'Hélio, mecânico, realiza esmerilhamento em uma estrutura de suporte próxima ao tanque de óleo lubrificante do redutor. A <strong>distância entre a faísca e o tanque é de apenas 2 metros</strong>. O operador do tanque havia aberto a tampa de inspeção para checar o nível de óleo minutos antes. A névoa de óleo ainda estava presente. As faíscas do esmeril alcançam o tanque aberto, ignicionando a névoa de óleo. Um pequeno incêndio começa na boca do tanque.',
+riscos:[
+  {g:'alto',t:'Distância insuficiente (2m, mínimo é 11m) entre fonte de ignição e produto inflamável.'},
+  {g:'alto',t:'Tampa de inspeção aberta liberou névoa de óleo — fonte de combustível não controlada.'},
+  {g:'medio',t:'Atividades simultâneas não coordenadas: esmerilhamento + inspeção de tanque de óleo.'},
+],
+controles:[
+  {t:'<strong>Distância mínima de 11 metros</strong> entre qualquer trabalho a quente e produtos inflamáveis.'},
+  {t:'Coordene as atividades simultâneas — esmerilhamento e inspeção de tanques de óleo <strong>não devem ocorrer ao mesmo tempo na mesma área</strong>.'},
+  {t:'Feche tampas de inspeção de tanques de óleo quando não estiver inspecionando ativamente.'},
+  {t:'Posicione-se fora da zona de alcance de faíscas ao esmerilhar — avalie a direção e trajetória das faíscas.'},
+],
+normas:['NR-20 item 20.14','bp Regra 6 + Regra 7'],
+reflexao:'"Faíscas de esmerilhamento percorrem até 3 metros. Névoa de óleo ignicia à distância. Conheça a trajetória do seu perigo antes de começar."',
+alerta:'Óleo lubrificante em névoa é altamente inflamável. Tanques abertos próximos a trabalho a quente são combinações que devem ser eliminadas pelo planejamento.'},
+
+{id:'r6c',filtro:'r6',regra:'Regra 6 · Linha de Tiro',icone:'🪃',icoClass:'r6-ico',
+tipo:'perigo',titulo:'Cabo de acionamento de correia sob tensão arrebenta — operador na zona de impacto',
+preview:'Cabo tensionado da correia transportadora arrebenta durante ajuste de tensão. Chicotada atinge o operador.',
+chips:[{c:'perigo',t:'⚠️ Objeto Projetado'},{c:'nr',t:'NR-12'},{c:'setor',t:'Usina / Transportadores'}],
+cenario:'Durante o ajuste de tensão de uma correia transportadora de bagaço, o mecânico Josué aperta o parafuso de tensionamento progressivamente. O cabo de aço de tensionamento apresentava sinais de corrosão não identificados na inspeção. Sob a tensão acumulada, <strong>o cabo arrebenta repentinamente com efeito chicote</strong>. Josué estava posicionado diretamente na linha de projeção do cabo — recebe o impacto no ombro, causando fratura.',
+riscos:[
+  {g:'alto',t:'Posicionamento na linha de tiro do cabo sob tensão — risco de impacto com energia cinética elevada.'},
+  {g:'alto',t:'Cable com corrosão não identificado na inspeção pré-manutenção.'},
+  {g:'medio',t:'Procedimento de tensionamento não incluía avaliação de posicionamento seguro.'},
+],
+controles:[
+  {t:'<strong>Ao tensionar cabos, correntes ou molas, posicione-se fora da trajetória de projeção em caso de ruptura</strong>.'},
+  {t:'Inspecione cabos e elementos de tensionamento para corrosão, desgaste e deformações antes de aplicar carga.'},
+  {t:'Use proteção física (anteparo) entre o operador e o elemento tensionado quando possível.'},
+  {t:'Inclua "posicionamento seguro em relação à linha de tiro" na AR de manutenção em sistemas de tensionamento.'},
+],
+normas:['NR-12 item 12.40','bp Regra de Ouro 6'],
+reflexao:'"Todo elemento sob tensão tem uma linha de tiro. Identifique para onde ele vai se romper e saia dessa linha antes de apertar."',
+alerta:'Cabos, correntes e molas sob tensão armazenam energia mecânica enorme. A ruptura projeta fragmentos e o próprio elemento com força letal.'},
+
+{id:'r6d',filtro:'r6',regra:'Regra 6 · Linha de Tiro',icone:'🔫',icoClass:'r6-ico',
+tipo:'perigo',titulo:'Trabalhador entre rolos de moenda durante ajuste — esmagamento',
+preview:'Operador entra entre os rolos da moenda para ajuste manual com os rolos em movimento lento.',
+chips:[{c:'perigo',t:'⚠️ Esmagamento'},{c:'nr',t:'NR-12'},{c:'setor',t:'Usina / Moagem'}],
+cenario:'Durante o ajuste dos rolos da moenda, Renato, operador sênior, precisa verificar visualmente o alinhamento. Os rolos estão em movimento lento ("passo a passo" para ajuste). <strong>Ele coloca o braço entre os rolos</strong> para apontar o ponto de desalinhamento ao colega. Neste momento, o colega pressiona o botão de avanço por equívoco. O braço de Renato é puxado pela zona de prensagem dos rolos.',
+riscos:[
+  {g:'alto',t:'Extremidade do corpo na linha de tiro dos rolos em movimento — zona de prensagem imediata.'},
+  {g:'alto',t:'Movimento lento ("passo a passo") não elimina o risco de esmagamento — força de prensagem é total.'},
+  {g:'alto',t:'Dois operadores sem comunicação efetiva sobre posicionamento e acionamento.'},
+],
+controles:[
+  {t:'<strong>Nunca coloque qualquer parte do corpo entre rolamentos, rolos ou engrenagens</strong> — mesmo em modo manual ou passo a passo.'},
+  {t:'Use ferramentas de indicação (ponteiro, espelho, câmera) em vez de mãos e braços para verificações visuais.'},
+  {t:'Comunicação de "mãos livres antes de acionar" deve ser protocolo padrão em operações de ajuste em dupla.'},
+  {t:'Modo "passo a passo" mantém toda a força de prensagem — não é modo seguro para toque.'},
+],
+normas:['NR-12 item 12.40','bp Regra de Ouro 6'],
+reflexao:'"Velocidade lenta não significa força pequena. Os rolos da moenda em passo a passo têm a mesma força de esmagamento que em velocidade total."',
+alerta:'Zona de prensagem de rolos é zona de esmagamento imediato para qualquer extremidade que entre — independente da velocidade de operação.'},
+
+{id:'r6e',filtro:'r6',regra:'Regra 6 · Linha de Tiro',icone:'✅',icoClass:'r6-ico',
+tipo:'boapratica',titulo:'Técnico para içamento ao identificar colegas sob a trajetória do cabo',
+preview:'Trabalhador percebe dois colegas na zona de risco do cabo de içamento e aciona parada de segurança.',
+chips:[{c:'boapratica',t:'✅ Parada Segura'},{c:'nr',t:'NR-11'},{c:'setor',t:'Usina / Manutenção'}],
+cenario:'Durante içamento de uma estrutura metálica na área de geração, o técnico de segurança Eduardo percebe que dois soldadores continuam trabalhando em uma área diretamente abaixo da trajetória de queda potencial do cabo de içamento. Eduardo <strong>aciona imediatamente o sinal de parada</strong>, o operador do guindaste paralisa o içamento. Eduardo explica a situação aos soldadores que se retiram da zona. O içamento é retomado apenas após confirmação de área limpa.',
+riscos:[
+  {g:'medio',t:'Trabalhadores sob cabo tensionado — risco controlado pela intervenção correta.'},
+],
+controles:[
+  {t:'<strong>Qualquer trabalhador pode e deve acionar a parada de segurança</strong> ao identificar linha de tiro com pessoas.'},
+  {t:'Operador de guindaste deve parar imediatamente ao sinal de parada — sem questionar a necessidade.'},
+  {t:'O içamento só retoma após confirmação visual de que a zona está limpa por todas as pessoas envolvidas.'},
+  {t:'Reconheça e valorize quem para uma operação por segurança — isso é a cultura que salva vidas.'},
+],
+normas:['NR-11 item 11.4','bp Regra de Ouro 6'],
+reflexao:'"A coragem de parar uma operação é mais valiosa que a eficiência de terminá-la. Quem para por segurança não está atrasando — está salvando."',
+alerta:null},
+
+// ═══════════════════════════════════════════════
+// REGRA 7 — TRABALHO A QUENTE (5 cenários)
+// ═══════════════════════════════════════════════
+{id:'r7a',filtro:'r7',regra:'Regra 7 · Trabalho a Quente',icone:'🔥',icoClass:'r7-ico',
+tipo:'perigo',titulo:'Soldagem próxima a canaleta de vinhoto sem PT de trabalho a quente',
+preview:'Soldador realiza reparo em estrutura acima de canaleta de vinhoto sem emitir PT. Faíscas caem no vinhoto.',
+chips:[{c:'perigo',t:'⚠️ Risco de Explosão'},{c:'nr',t:'NR-20'},{c:'setor',t:'Usina / Fermentação'}],
+cenario:'Wagner, soldador, recebe ordem verbal para soldar uma fresta em uma viga de sustentação da passarela acima da canaleta de vinhoto. A ordem é dada às 14h para "resolver rápido". <strong>Nenhuma PT de trabalho a quente é emitida</strong>. O vinhoto em temperatura de fermentação ativa libera CH₄ (metano) e H₂S. As faíscas da solda caem diretamente na superfície do vinhoto. O metano ignicia, causando flamejamento súbito na superfície da canaleta.',
+riscos:[
+  {g:'alto',t:'Vinhoto em fermentação libera CH₄ (metano) e H₂S — gases inflamáveis e tóxicos.'},
+  {g:'alto',t:'Sem PT, sem teste de gás, sem avaliação de área classificada.'},
+  {g:'alto',t:'Faíscas caindo diretamente sobre superfície com gases inflamáveis.'},
+  {g:'medio',t:'Ordens verbais urgentes suprimiram o processo de PT.'},
+],
+controles:[
+  {t:'<strong>Trabalho a quente próximo a canaletas de vinhoto exige PT de trabalho a quente e teste de gás</strong> — sempre.'},
+  {t:'Vinhoto em fermentação é classificado como área de risco — avalie a classificação de área antes de qualquer ignição.'},
+  {t:'Urgência não elimina a obrigatoriedade da PT — se não há tempo para PT, não há condições seguras para o trabalho.'},
+  {t:'Use cobertores térmicos anti-faísca para proteger superfícies inflamáveis durante soldagem em altura.'},
+],
+normas:['NR-20 item 20.14','NR-10 item 10.6','bp Regra de Ouro 7'],
+reflexao:'"Vinhoto não parece perigoso — é líquido escuro e com cheiro forte. Mas os gases que libera são invisíveis e explosivos. Trate como área classificada."',
+alerta:'Fermentação ativa de vinhoto produz CH₄ e H₂S continuamente. Qualquer faísca próxima à superfície pode causar ignição. Nunca realize trabalho a quente nessa área sem PT e teste de gás.'},
+
+{id:'r7b',filtro:'r7',regra:'Regra 7 · Trabalho a Quente',icone:'💡',icoClass:'r7-ico',
+tipo:'perigo',titulo:'Esmerilhamento em área de armazenamento de etanol hidratado',
+preview:'Operário esmerilha suporte metálico a 4 metros de tanque de etanol aberto para inspeção. Teste de gás não realizado.',
+chips:[{c:'perigo',t:'⚠️ Área Classificada'},{c:'nr',t:'NR-20'},{c:'setor',t:'Usina / Destilaria'}],
+cenario:'A área de armazenamento de etanol hidratado (AEHC) é classificada como Zona 1 (risco de atmosfera explosiva) nas condições de operação. Sílvio, operário de manutenção, é designado para esmerilhar um suporte metálico a 4 metros de um dos tanques de armazenamento. O tanque está com válvula de respiro aberta para inspeção interna. <strong>Sílvio inicia o esmerilhamento sem teste de atmosfera, sem PT de trabalho a quente e sem comunicação com a área de processo</strong>.',
+riscos:[
+  {g:'alto',t:'Área Zona 1 — vapores de etanol podem estar em concentração explosiva na atmosfera local.'},
+  {g:'alto',t:'Tanque com respiro aberto amplia a liberação de vapores para a área adjacente.'},
+  {g:'alto',t:'Esmerilhamento sem PT e sem teste de gás em área classificada — violação de múltiplos controles.'},
+],
+controles:[
+  {t:'<strong>Identifique a classificação de área antes de qualquer trabalho a quente</strong> — mapa de áreas classificadas deve estar disponível.'},
+  {t:'Em Zona 1 e Zona 0, trabalho a quente é proibido durante a operação normal — exige procedimento especial de liberação.'},
+  {t:'Teste de gás deve ser realizado por pessoa habilitada imediatamente antes e durante o trabalho.'},
+  {t:'Feche respiros e tampas de inspeção de tanques próximos antes de qualquer trabalho a quente na área.'},
+],
+normas:['NR-20 item 20.14','NBR IEC 60079-10','bp Regra de Ouro 7'],
+reflexao:'"Área classificada é área de risco permanente, independente do que você vê. Vapor de etanol é invisível, inodoro em baixas concentrações e explosivo."',
+alerta:'Zonas classificadas têm risco de explosão mesmo sem fonte visível de inflamável. O mapa de áreas classificadas da usina deve ser consultado antes de qualquer trabalho a quente.'},
+
+{id:'r7c',filtro:'r7',regra:'Regra 7 · Trabalho a Quente',icone:'🧰',icoClass:'r7-ico',
+tipo:'perigo',titulo:'Soldagem em tubulação de condensado sem limpeza prévia',
+preview:'Soldador repara trinca em tubulação de condensado de processo sem verificar resíduo interno inflamável.',
+chips:[{c:'perigo',t:'⚠️ Ignição Interna'},{c:'nr',t:'NR-20'},{c:'setor',t:'Usina / Processo'}],
+cenario:'Uma trinca foi detectada em uma tubulação que conduzia condensado de vapor de processo misturado com traços de etanol do sistema de destilação. A manutenção recebeu ordem de soldar a trinca. <strong>A tubulação foi drenada e aparentemente limpa</strong>, mas não foi purificada com vapor ou nitrogênio para eliminar resíduos voláteis. O calor da solda volatiliza o resíduo de etanol no interior. A faísca penetra pela trinca e a <strong>tubulação explode internamente</strong>, projetando fragmentos metálicos.',
+riscos:[
+  {g:'alto',t:'Resíduo de etanol em tubulação "limpa" — limpeza visual não elimina resíduos voláteis.'},
+  {g:'alto',t:'Calor externo da solda volatiliza o resíduo — cria atmosfera explosiva interna.'},
+  {g:'alto',t:'Explosão interna projeta fragmentos metálicos com alta energia.'},
+],
+controles:[
+  {t:'<strong>Tubulações de processo que conduziram inflamáveis devem ser purificadas com vapor ou nitrogênio</strong> antes de qualquer trabalho a quente.'},
+  {t:'Confirme com teste de gás interno (amostragem) a ausência de vapores inflamáveis residuais.'},
+  {t:'A PT de trabalho a quente deve incluir item específico de verificação de limpeza e purga de tubulações.'},
+  {t:'Considere que qualquer tubulação conectada ao sistema de destilação pode conter traços de etanol.'},
+],
+normas:['NR-20 item 20.14','NR-13','bp Regra de Ouro 7'],
+reflexao:'"\'Limpa\' não significa \'sem risco\'. Para tubulações de processo, limpeza visual é apenas o primeiro passo — purga e teste de gás são os passos que importam."',
+alerta:'Explosões internas em tubulações durante soldagem são resultado de purga inadequada. O processo correto é: drenar → purgar com vapor/N₂ → testar gás → soldar.'},
+
+{id:'r7d',filtro:'r7',regra:'Regra 7 · Trabalho a Quente',icone:'🛡️',icoClass:'r7-ico',
+tipo:'boapratica',titulo:'Soldagem em refinaria com cobertor anti-faísca e vigia de incêndio',
+preview:'Equipe usa cobertor anti-faísca, extintor posicionado e vigia de incêndio durante soldagem em área de processo.',
+chips:[{c:'boapratica',t:'✅ Controles Corretos'},{c:'nr',t:'NR-20'},{c:'setor',t:'Usina / Refinaria'}],
+cenario:'A equipe de caldeiraria realiza soldagem de um flange em tubulação de vapor na área de refinaria de açúcar. Antes de iniciar: PT de trabalho a quente emitida e aprovada, <strong>teste de gás realizado e negativo</strong>, <strong>cobertor anti-faísca instalado</strong> sobre equipamentos e superfícies próximas sensíveis, <strong>extintor de CO₂ posicionado a 2 metros do soldador</strong>, e um trabalhador designado exclusivamente como <strong>vigia de incêndio</strong> durante toda a soldagem e por 30 minutos após o término.',
+riscos:[
+  {g:'medio',t:'Área de processo com equipamentos — risco controlado pelos controles instalados.'},
+],
+controles:[
+  {t:'<strong>PT aprovada + teste de gás negativo</strong> = condição mínima para iniciar.'},
+  {t:'<strong>Cobertor anti-faísca</strong> protege equipamentos e superfícies inflamáveis próximos.'},
+  {t:'<strong>Vigia de incêndio dedicado</strong> — não exerce outra função durante e após a soldagem.'},
+  {t:'<strong>30 minutos de vigilância após o fim</strong> — faíscas podem iniciar incêndio com atraso.'},
+],
+normas:['NR-20 item 20.14','bp Regra de Ouro 7'],
+reflexao:'"Vigia de incêndio por 30 minutos após a solda não é exagero — é o protocolo que evita que o incêndio comece quando todo mundo já foi embora."',
+alerta:null},
+
+{id:'r7e',filtro:'r7',regra:'Regra 7 · Trabalho a Quente',icone:'⚠️',icoClass:'r7-ico',
+tipo:'alerta',titulo:'Alarme de detector de gás durante trabalho a quente — evacuação imediata',
+preview:'Detector portátil alarma durante esmerilhamento em área de processo. Equipe para e evacua antes de investigar.',
+chips:[{c:'alerta',t:'🟡 Alarme Correto'},{c:'nr',t:'NR-20'},{c:'setor',t:'Usina / Processo'}],
+cenario:'A equipe realiza esmerilhamento em uma estrutura de suporte na área de processo da destilaria. O vigia portando o detector de gás multigas registra alarme de <strong>vapores inflamáveis acima do limite de ação (10% do LIE)</strong>. O encarregado da equipe reconhece o alarme imediatamente, <strong>ordena a parada do esmerilhamento e a evacuação da área</strong>. A área é isolada. A investigação identifica uma válvula de drenagem com vedante defeituoso liberando vapores de etanol. A válvula é corrigida antes de retomar qualquer trabalho a quente.',
+riscos:[
+  {g:'medio',t:'Vapores de etanol detectados acima do limite — risco real de ignição se o trabalho continuasse.'},
+],
+controles:[
+  {t:'<strong>Qualquer alarme do detector de gás = parada imediata do trabalho a quente</strong> — sem discussão.'},
+  {t:'Evacuação da área até que a origem seja identificada e controlada.'},
+  {t:'Novo teste de gás com leitura negativa antes de retomar.'},
+  {t:'Investigate a origem do gás detectado — não assuma que foi "falso alarme" sem verificação.'},
+],
+normas:['NR-20 item 20.14','bp Regra de Ouro 7'],
+reflexao:'"O alarme do detector de gás não é um inconveniente — é a única coisa que sabe que você está prestes a se machucar. Ouça-o."',
+alerta:'Desligar ou ignorar alarme de detector de gás durante trabalho a quente é uma das violações de Regra de Ouro mais graves. Cada alarme é real até que se prove o contrário.'},
+
+// ═══════════════════════════════════════════════
+// REGRA 8 — DIREÇÃO SEGURA (5 cenários)
+// ═══════════════════════════════════════════════
+{id:'r8a',filtro:'r8',regra:'Regra 8 · Direção Segura',icone:'📱',icoClass:'r8-ico',
+tipo:'perigo',titulo:'Motorista responde mensagem ao volante em estrada vicinal da usina',
+preview:'Técnico de campo usa celular para responder mensagem do supervisor enquanto dirige em estrada de terra.',
+chips:[{c:'perigo',t:'⚠️ Distração Fatal'},{c:'nr',t:'CTB'},{c:'setor',t:'Operações de Campo'}],
+cenario:'Marco, técnico de campo, dirige a caminhonete de serviço em uma estrada vicinal dentro da propriedade da usina. O supervisor envia uma mensagem de WhatsApp pedindo confirmação urgente de um dado. Marco, <strong>sem parar o veículo, pega o celular e começa a digitar a resposta</strong>. Em 5 segundos de olho no celular, o veículo desvia 1 metro para o acostamento, onde há uma vala de drenagem. O veículo tomba parcialmente.',
+riscos:[
+  {g:'alto',t:'Uso de celular ao volante — distração elimina tempo de reação para qualquer emergência.'},
+  {g:'alto',t:'5 segundos a 40 km/h = 55 metros percorridos sem olhar para a estrada.'},
+  {g:'medio',t:'Estradas vicinais têm valas de drenagem sem proteção lateral — sem margem de erro.'},
+],
+controles:[
+  {t:'<strong>Zero uso de celular ao volante</strong> — inclui viva-voz, comando de voz e uma "olhadinha rápida".'},
+  {t:'Se a mensagem é urgente, <strong>pare o veículo em local seguro</strong> antes de verificar o celular.'},
+  {t:'Comunique ao supervisor que você está dirigindo — nenhuma resposta imediata vale um acidente.'},
+  {t:'Mantenha o celular no modo "não perturbe ao dirigir" disponível em todos os smartphones.'},
+],
+normas:['CTB art.252','bp Regra de Ouro 8'],
+reflexao:'"Em 5 segundos dirigindo a 40 km/h você percorre 55 metros sem ver a estrada. Em 55 metros em uma estrada vicinal, tudo pode mudar."',
+alerta:'O uso de celular ao volante multiplica por 4 o risco de acidente. Nas estradas vicinais da usina, com valas, trabalhadores a pé e equipamentos, esse risco é ainda maior.'},
+
+{id:'r8b',filtro:'r8',regra:'Regra 8 · Direção Segura',icone:'😴',icoClass:'r8-ico',
+tipo:'perigo',titulo:'Motorista de caminhão dirige após virada de turno — fadiga extrema',
+preview:'Motorista faz viagem de 180km após turno noturno de 12 horas. Adormece ao volante em rodovia.',
+chips:[{c:'perigo',t:'⚠️ Fadiga Letal'},{c:'nr',t:'CTB + NR-11'},{c:'setor',t:'Usina / Transporte'}],
+cenario:'Celso, motorista de caminhão, termina um turno noturno de 12 horas de transporte de cana às 6h da manhã. O encarregado de logística pede que ele faça "apenas mais uma viagem de 180km" antes de descansar porque um colega faltou. Celso, <strong>sem dormir há 18 horas, aceita a viagem sob pressão implícita</strong>. Na altura do km 45 da rodovia, adormece ao volante por microssono. O caminhão desvia para a contramão.',
+riscos:[
+  {g:'alto',t:'18 horas sem dormir equivale ao comprometimento cognitivo de 0,5g/L de alcoolemia — fadiga é tão perigosa quanto álcool.'},
+  {g:'alto',t:'Microssono em alta velocidade — o motorista não percebe que está adormecendo.'},
+  {g:'alto',t:'Pressão para aceitar viagem extra após turno noturno completo.'},
+],
+controles:[
+  {t:'<strong>Motorista com turno noturno completo não deve dirigir</strong> — fadiga é condição de inapto para direção.'},
+  {t:'Comunique ao supervisor sua condição de fadiga — <strong>você tem o direito e dever de recusar</strong>.'},
+  {t:'Plano de viagem deve incluir verificação de aptidão do motorista antes de cada viagem.'},
+  {t:'Logística deve ter motoristas reserva para imprevistos — a pressão não pode recair sobre um motorista fatigado.'},
+],
+normas:['CTB art.165-A','NR-11 item 11.3','bp Regra de Ouro 8'],
+reflexao:'"Fadiga é a causa de acidente que ninguém vê vindo. O microssono dura 4 segundos — tempo suficiente para o caminhão cruzar a pista inteira."',
+alerta:'Legislação brasileira (CTB) pune a condução com fadiga extrema. A bp bioenergy exige que motoristas reportem condição de fadiga antes da viagem — sem retaliação garantida pelo Canal Open Talk.'},
+
+{id:'r8c',filtro:'r8',regra:'Regra 8 · Direção Segura',icone:'🍺',icoClass:'r8-ico',
+tipo:'perigo',titulo:'Motorista retorna de almoço com consumo de bebida alcoólica — abordado antes de partir',
+preview:'Motorista consome cerveja no almoço fora da empresa e retorna para dirigir veículo de trabalho. Colega observa e reporta.',
+chips:[{c:'perigo',t:'⚠️ Alcoolemia'},{c:'nr',t:'CTB'},{c:'setor',t:'Usina / Transporte'}],
+cenario:'Eduardo, motorista de veículo leve, sai para almoço fora da usina. Ao retornar, o colega Sandro percebe comportamento alterado e <strong>odor de bebida alcoólica</strong>. Eduardo se prepara para pegar as chaves do veículo para uma entrega. Sandro <strong>aborda Eduardo com discrição</strong>, comunica ao supervisor e a viagem é cancelada. Eduardo é encaminhado ao serviço médico para avaliação. A entrega é refeita por outro motorista.',
+riscos:[
+  {g:'alto',t:'Condução sob efeito de álcool — comprometimento de reflexos, julgamento e visão periférica.'},
+  {g:'alto',t:'Qualquer quantidade de álcool compromete a capacidade de direção segura.'},
+],
+controles:[
+  {t:'<strong>Tolerância zero para álcool ao volante</strong> — qualquer consumo, qualquer quantidade.'},
+  {t:'Colegas que identificam o risco <strong>têm obrigação de agir</strong> — reportar é cuidado, não delação.'},
+  {t:'O supervisor que cancela a viagem e encaminha ao serviço médico age corretamente — protege o motorista e terceiros.'},
+  {t:'Sandro agiu como a cultura bp bioenergy espera — cuidado ativo pelo colega.'},
+],
+normas:['CTB art.165','bp Regra de Ouro 8'],
+reflexao:'"Reportar um colega que foi beber não é trair — é o único ato que pode salvar a vida dele, a sua e a de quem está na estrada."',
+alerta:'O limite legal brasileiro é 0,0g/L de álcool para motoristas profissionais. A bp bioenergy aplica o mesmo padrão para todos os seus condutores — zero álcool.'},
+
+{id:'r8d',filtro:'r8',regra:'Regra 8 · Direção Segura',icone:'🌧️',icoClass:'r8-ico',
+tipo:'alerta',titulo:'Motorista reduz velocidade e para em segurança durante chuva intensa na estrada vicinal',
+preview:'Visibilidade cai a menos de 20 metros durante chuva. Motorista para em local seguro e aguarda a chuva passar.',
+chips:[{c:'alerta',t:'🟢 Decisão Correta'},{c:'nr',t:'CTB'},{c:'setor',t:'Usina / Campo'}],
+cenario:'Adriana, motorista de caminhonete, dirige em uma estrada vicinal de terra durante a safra. Uma chuva intensa e repentina reduz a visibilidade a menos de 20 metros. O piso de terra começa a ficar escorregadio. O supervisor pressiona por rádio para que ela chegue logo ao destino. Adriana <strong>reduz imediatamente a velocidade, acende os faróis e os pisca-alertas, e para o veículo em local seguro</strong> (ponto de passagem de máquinas com área plana), aguardando a visibilidade melhorar. Comunica ao supervisor que está parada por segurança.',
+riscos:[
+  {g:'medio',t:'Visibilidade reduzida a 20m e piso escorregadio — risco controlado pela parada imediata.'},
+],
+controles:[
+  {t:'Chuva intensa = <strong>visibilidade reduzida + piso escorregadio + risco aumentado</strong> — reduza a velocidade e pare se necessário.'},
+  {t:'Parar em segurança é sempre a decisão correta — nenhum prazo justifica dirigir sem visibilidade.'},
+  {t:'<strong>Comunique a parada ao supervisor</strong> — transparência sobre condições de campo é esperada.'},
+  {t:'Plano de viagem deve incluir protocolo para condições climáticas adversas.'},
+],
+normas:['CTB art.40','bp Regra de Ouro 8'],
+reflexao:'"Saber quando parar é uma habilidade de direção tão importante quanto saber quando acelerar. Adriana fez a escolha mais segura — e a mais corajosa."',
+alerta:null},
+
+{id:'r8e',filtro:'r8',regra:'Regra 8 · Direção Segura',icone:'🗺️',icoClass:'r8-ico',
+tipo:'perigo',titulo:'Motorista desvia da rota sem comunicar — veículo não localizado por horas',
+preview:'Motorista muda rota por conta própria sem informar supervisor. Pneu fura em área sem sinal. Procurado por 4 horas.',
+chips:[{c:'perigo',t:'⚠️ Plano de Viagem'},{c:'nr',t:'bp LSR'},{c:'setor',t:'Usina / Campo'}],
+cenario:'Gilmar, motorista de caminhonete, sai para uma entrega com plano de viagem registrado. No meio do caminho, decide tomar um atalho que "conhece" para ganhar tempo, <strong>sem comunicar o desvio ao supervisor</strong>. O pneu fura nessa estrada alternativa que não tem sinal de celular. Gilmar fica parado. O supervisor, às 17h sem retorno, inicia busca seguindo a rota original — não encontra Gilmar. A equipe de busca procura por 4 horas até Gilmar ser localizado às 21h quando finalmente encontra sinal.',
+riscos:[
+  {g:'alto',t:'Desvio de rota não comunicado — localização desconhecida em caso de emergência.'},
+  {g:'alto',t:'Área sem cobertura de sinal em rota alternativa — comunicação impossível.'},
+  {g:'medio',t:'Atraso de 4 horas na localização — qualquer emergência real teria consequências graves.'},
+],
+controles:[
+  {t:'<strong>Qualquer desvio do plano de viagem deve ser comunicado imediatamente ao supervisor</strong> antes de executar.'},
+  {t:'Plano de viagem inclui a rota específica — atalhos não aprovados não estão cobertos.'},
+  {t:'Em áreas sem sinal, comunique o ponto de retorno esperado antes de entrar na área.'},
+  {t:'Veículos de campo devem ter GPS rastreador ativo — não apenas celular.'},
+],
+normas:['bp Regra de Ouro 8','IOGP LSR Driving — journey management'],
+reflexao:'"O plano de viagem não é para controlar o motorista — é para que alguém saiba onde procurar se você precisar de ajuda."',
+alerta:'Áreas rurais e vicinais da usina podem ter trechos sem sinal. Comunique rotas alternativas antes de tomar — nunca depois.'},
+
+];
+
+// ════════════════════════════════════
+//  RENDER
+// ════════════════════════════════════
+let filtroAtivo='todos';
+
+function render(filtro){
+  filtroAtivo=filtro;
+  const lista=document.getElementById('lista');
+  lista.innerHTML='';
+  let n=0;
+  DDS.forEach(d=>{
+    const show=filtro==='todos'||d.filtro===filtro;
+    if(!show)return;
+    n++;
+    const chips=d.chips.map(c=>`<span class="chip ${c.c}">${c.t}</span>`).join('');
+    const riscos=(d.riscos||[]).map(r=>`<div class="risco-item"><div class="risco-dot ${r.g}"></div><div class="risco-txt">${r.t}</div></div>`).join('');
+    const ctrl=(d.controles||[]).map((c,i)=>`<div class="ctrl"><div class="ctrl-n">${i+1}</div><div class="ctrl-txt">${c.t}</div></div>`).join('');
+    const normas=(d.normas||[]).map(n=>`<span class="nbadge">${n}</span>`).join('');
+    const alerta=d.alerta?`<div class="alerta-final"><div class="af-ico">⛔</div><div class="af-txt"><strong>Atenção na bp bioenergy:</strong> ${d.alerta}</div></div>`:'';
+    lista.innerHTML+=`
+      <div class="dds visivel" id="${d.id}" onclick="toggle('${d.id}')">
+        <div class="dds-hdr">
+          <div class="dds-ico ${d.icoClass}">${d.icone}</div>
+          <div class="dds-meta">
+            <div class="dds-regra">${d.regra}</div>
+            <div class="dds-titulo">${d.titulo}</div>
+            <div class="dds-contexto-preview">${d.preview}</div>
+            <div class="dds-chips">${chips}</div>
+          </div>
+          <div class="dds-toggle">▼</div>
+        </div>
+        <div class="dds-body">
+          <div class="db-secao"><div class="db-t">Cenário</div><div class="cenario-box">${d.cenario}</div></div>
+          <div class="db-secao"><div class="db-t">Riscos identificados</div><div class="riscos">${riscos}</div></div>
+          <div class="db-secao"><div class="db-t">Controles e medidas</div><div class="controles">${ctrl}</div></div>
+          ${normas?`<div class="db-secao"><div class="db-t">Embasamento normativo</div><div class="norma-row">${normas}</div></div>`:''}
+          <div class="reflexao"><div class="ref-lbl">💬 Reflexão do DDS</div><div class="ref-txt">${d.reflexao}</div></div>
+          ${alerta}
+        </div>
+      </div>`;
+  });
+  document.getElementById('empty').classList.toggle('visivel',n===0);
+  document.getElementById('contador').textContent=`${n} cenário${n!==1?'s':''} visível${n!==1?'s':''}`;
+  const lbl=document.getElementById('sectionLbl');
+  lbl.textContent=filtro==='todos'?'Todos os cenários':`Regra ${filtro.replace('r','')}`+' — cenários';
+}
+
+function toggle(id){
+  document.getElementById(id).classList.toggle('aberto');
+}
+
+function filtrar(f,el){
+  document.querySelectorAll('.rchip').forEach(c=>c.classList.remove('ativo'));
+  el.classList.add('ativo');
+  render(f);
+  window.scrollTo({top:220,behavior:'smooth'});
+}
+
+function sortearDDS(){
+  // filtra pelo ativo ou todos
+  const pool=DDS.filter(d=>filtroAtivo==='todos'||d.filtro===filtroAtivo);
+  if(!pool.length)return;
+  const sorteado=pool[Math.floor(Math.random()*pool.length)];
+  // fecha todos
+  document.querySelectorAll('.dds').forEach(el=>el.classList.remove('aberto','dds-destaque'));
+  // garante que o filtro mostra o item
+  if(filtroAtivo!=='todos'&&sorteado.filtro!==filtroAtivo){
+    filtrar('todos',document.querySelector('[onclick*="todos"]'));
+  }
+  // abre e destaca
+  setTimeout(()=>{
+    const el=document.getElementById(sorteado.id);
+    if(el){
+      el.classList.add('aberto','dds-destaque');
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  },150);
+}
+
+render('todos');
+</script>
+</body>
+</html>
